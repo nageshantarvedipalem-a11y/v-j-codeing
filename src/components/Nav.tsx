@@ -69,7 +69,7 @@ export function Nav() {
                 <li key={n.label}>
                   <Link
                     href={n.href}
-                    className={`relative block rounded-full px-4 py-2.5 text-[0.9rem] font-medium transition-colors duration-300 ${
+                    className={`relative block whitespace-nowrap rounded-full px-2.5 py-2.5 text-[0.84rem] font-medium xl:px-4 xl:text-[0.9rem] transition-colors duration-300 ${
                       isActive
                         ? "bg-gold-400 text-peacock-900"
                         : "text-gold-100/80 hover:text-gold-200"
@@ -98,7 +98,7 @@ export function Nav() {
               <Bag />
             </IconBtn>
 
-            <Link href="/contact" className="btn btn-gold hidden !py-2.5 !pl-5 sm:inline-flex">
+            <Link href="/contact" className="btn btn-gold hidden whitespace-nowrap !py-2.5 !pl-5 sm:inline-flex">
               Visit the Store
               <span className="btn-chip">
                 <Arrow />

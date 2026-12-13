@@ -89,10 +89,10 @@ export function Hero() {
       className="relative isolate h-[100svh] min-h-[640px] overflow-hidden bg-peacock-950"
     >
       {/* the film: the showroom, the velvet, the bangles — all the brand's own */}
-      <motion.div style={{ y, scale }} className="absolute inset-0 -z-10">
+      <motion.div style={{ y, scale }} className="absolute inset-x-0 bottom-[42%] top-[88px] -z-10 lg:inset-0">
         <video
           ref={video}
-          className="h-full w-full object-cover object-center"
+          className="h-full w-full object-cover object-[50%_0%] lg:object-center"
           key={narrow ? "model" : "showroom"}
           src={narrow ? MODEL.src : asset("/hero/showroom.mp4")}
           poster={narrow ? MODEL.poster : asset("/hero/showroom-poster.jpg")}
@@ -119,7 +119,7 @@ export function Hero() {
       {/* peacock grade over the warm film — this is what shifts the brand cool */}
       <div
         aria-hidden
-        className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(4,24,20,.82)_0%,rgba(6,37,31,.38)_30%,rgba(4,24,20,.52)_60%,rgba(4,24,20,.95)_100%)]"
+        className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(4,24,20,1)_0%,rgba(4,24,20,.5)_12%,rgba(4,24,20,0)_19%,rgba(4,24,20,0)_40%,rgba(4,24,20,.96)_58%,rgba(4,24,20,1)_100%)] lg:bg-[linear-gradient(180deg,rgba(4,24,20,.82)_0%,rgba(6,37,31,.38)_30%,rgba(4,24,20,.52)_60%,rgba(4,24,20,.95)_100%)]"
       />
       {/* desktop only: on phones the model is the backdrop, and this would turn her skin green */}
       <div
@@ -145,7 +145,7 @@ export function Hero() {
                 initial={{ scale: 1.25 }}
                 animate={{ scale: 1.04 }}
                 transition={{ duration: 2.6, delay: ENTRY, ease: [0.22, 1, 0.36, 1] }}
-                className="h-full w-full object-cover object-[50%_30%]"
+                className="h-full w-full object-cover object-[50%_20%]"
                 src={MODEL.src}
                 poster={MODEL.poster}
                 autoPlay
@@ -177,7 +177,7 @@ export function Hero() {
             initial={{ opacity: 0, scale: 0.6 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.9, delay: ENTRY + 0.75, ease: [0.34, 1.56, 0.64, 1] }}
-            className="absolute -left-[38%] bottom-[12%] h-[clamp(130px,11vw,176px)] w-[clamp(130px,11vw,176px)] rounded-full bg-[linear-gradient(160deg,#f2dca4,#c79a3e_45%,#816020)] p-[4px] shadow-[0_24px_50px_-18px_rgba(0,0,0,.9)]"
+            className="absolute -left-[24%] top-[44%] h-[clamp(130px,11vw,176px)] w-[clamp(130px,11vw,176px)] rounded-full bg-[linear-gradient(160deg,#f2dca4,#c79a3e_45%,#816020)] p-[4px] shadow-[0_24px_50px_-18px_rgba(0,0,0,.9)]"
           >
             <video
               className="h-full w-full rounded-full object-cover"
@@ -191,7 +191,7 @@ export function Hero() {
               aria-hidden
               tabIndex={-1}
             />
-            <span className="eyebrow absolute -bottom-7 left-1/2 -translate-x-1/2 whitespace-nowrap text-[0.58rem] text-gold-200/90">
+            <span className="eyebrow absolute -bottom-7 right-[50%] hidden whitespace-nowrap xl:block text-[0.58rem] text-gold-200/90">
               Kempu · Pure goldsheet
             </span>
           </motion.div>
@@ -200,20 +200,20 @@ export function Hero() {
 
       <motion.div
         style={{ opacity: fade }}
-        className="relative z-10 mx-auto flex h-full max-w-[1400px] flex-col justify-end px-6 pb-[108px] sm:pb-[120px] lg:pr-[min(30vw,470px)]"
+        className="relative z-10 mx-auto flex h-full max-w-[1400px] flex-col justify-end px-6 pb-[108px] sm:pb-[120px] lg:pr-[min(34vw,520px)]"
       >
         <motion.span
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-          className="eyebrow mb-7 inline-flex w-fit rounded-full border border-gold-400/35 bg-peacock-950/55 px-5 py-2.5 text-gold-200 backdrop-blur-md"
+          className="eyebrow mb-7 hidden w-fit sm:inline-flex rounded-full border border-gold-400/35 bg-peacock-950/55 px-5 py-2.5 text-gold-200 backdrop-blur-md"
         >
           <span className="mr-2.5 inline-block h-1.5 w-1.5 rounded-full bg-gold-400" />
           {BRAND.tagline}
         </motion.span>
 
         {/* the headline turns over with the film, the way the reference does */}
-        <div className="relative min-h-[clamp(10.8rem,46vw,19.2rem)] sm:min-h-[clamp(7.2rem,20.5vw,19.2rem)] lg:min-h-[clamp(7.6rem,14.4vw,16rem)]">
+        <div className="relative min-h-[clamp(10.8rem,46vw,19.2rem)] sm:min-h-[clamp(7.2rem,20.5vw,19.2rem)] lg:min-h-[clamp(7.2rem,12.6vw,14rem)]">
           <AnimatePresence mode="wait">
             <motion.h1
               key={current.lead}
@@ -221,7 +221,7 @@ export function Hero() {
               animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
               exit={{ opacity: 0, y: -18, filter: "blur(6px)" }}
               transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-              className="display absolute inset-x-0 top-0 max-w-[16ch] text-[clamp(3.1rem,9.2vw,8.4rem)] text-white lg:text-[clamp(3.4rem,6.4vw,7rem)]"
+              className="display absolute inset-x-0 top-0 max-w-[16ch] text-[clamp(3.1rem,9.2vw,8.4rem)] text-white lg:text-[clamp(3.2rem,5.6vw,6.2rem)]"
             >
               {current.lead}
               <br />
@@ -234,7 +234,7 @@ export function Hero() {
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
-          className="max-w-[54ch] text-[1.06rem] leading-relaxed text-white/85"
+          className="hidden max-w-[54ch] text-[1.06rem] leading-relaxed text-white/85 sm:block"
         >
           Viswa Designers builds 24K goldsheet jewellery over a copper core — temple harams, kempu
           buttalu and everyday chains that carry the look of an heirloom without the weight or the
@@ -245,7 +245,7 @@ export function Hero() {
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.52, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-9 flex flex-wrap items-center gap-3"
+          className="mt-6 flex flex-wrap items-center gap-3 sm:mt-9"
         >
           <Link href="#style-the-set" className="btn btn-primary">
             Style the Set
@@ -253,7 +253,7 @@ export function Hero() {
               <Arrow />
             </span>
           </Link>
-          <Link href="#the-rail" className="btn btn-light">
+          <Link href="#the-rail" className="btn btn-light max-sm:hidden">
             Browse the Rail
             <span className="btn-chip">
               <Arrow />
