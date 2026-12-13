@@ -89,7 +89,10 @@ export function Hero() {
       className="relative isolate h-[100svh] min-h-[640px] overflow-hidden bg-peacock-950"
     >
       {/* the film: the showroom, the velvet, the bangles — all the brand's own */}
-      <motion.div style={{ y, scale }} className="absolute inset-x-0 bottom-[42%] top-[88px] -z-10 lg:inset-0">
+      <motion.div
+        style={narrow ? undefined : { y, scale }}
+        className="absolute inset-x-0 bottom-0 top-[84px] -z-10 lg:inset-0"
+      >
         <video
           ref={video}
           className="h-full w-full object-cover object-[50%_0%] lg:object-center"
@@ -119,7 +122,7 @@ export function Hero() {
       {/* peacock grade over the warm film — this is what shifts the brand cool */}
       <div
         aria-hidden
-        className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(4,24,20,1)_0%,rgba(4,24,20,.5)_12%,rgba(4,24,20,0)_19%,rgba(4,24,20,0)_40%,rgba(4,24,20,.96)_58%,rgba(4,24,20,1)_100%)] lg:bg-[linear-gradient(180deg,rgba(4,24,20,.82)_0%,rgba(6,37,31,.38)_30%,rgba(4,24,20,.52)_60%,rgba(4,24,20,.95)_100%)]"
+        className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(4,24,20,1)_0%,rgba(4,24,20,.35)_12%,rgba(4,24,20,0)_18%,rgba(4,24,20,0)_46%,rgba(4,24,20,.45)_62%,rgba(4,24,20,.78)_82%,rgba(4,24,20,.9)_100%)] lg:bg-[linear-gradient(180deg,rgba(4,24,20,.82)_0%,rgba(6,37,31,.38)_30%,rgba(4,24,20,.52)_60%,rgba(4,24,20,.95)_100%)]"
       />
       {/* desktop only: on phones the model is the backdrop, and this would turn her skin green */}
       <div
