@@ -1,0 +1,376 @@
+@import "tailwindcss";
+
+/* ============================================================
+   VISWA DESIGNERS — "Peacock & Champagne"
+   A deliberately cooler alternative to the usual maroon-and-gold
+   jewellery palette: deep peacock green (which is what their own
+   product photography is already shot on), champagne gold, plum,
+   kempu rose, and a warm ivory for the light sections.
+   ============================================================ */
+
+@theme {
+  /* peacock — the "dark" brand colour, replaces maroon */
+  --color-peacock-50: #e9f4f0;
+  --color-peacock-100: #c8e3da;
+  --color-peacock-300: #5e9b8a;
+  --color-peacock-500: #157a63;
+  --color-peacock-600: #0e5244;
+  --color-peacock-700: #0a3a30;
+  --color-peacock-800: #072a23;
+  --color-peacock-900: #06251f;
+  --color-peacock-950: #041814;
+
+  /* champagne gold */
+  --color-gold-100: #faf0d6;
+  --color-gold-200: #f2dca4;
+  --color-gold-300: #e8cc8f;
+  --color-gold-400: #d9b96a;
+  --color-gold-500: #c79a3e;
+  --color-gold-600: #a87f2e;
+  --color-gold-700: #816020;
+
+  /* supporting accents */
+  --color-plum-600: #4a1f3d;
+  --color-plum-500: #5f2a4e;
+  --color-kempu-500: #c2546a;
+  --color-kempu-400: #d4788a;
+
+  /* neutrals */
+  --color-ivory: #fbf9f4;
+  --color-ivory-200: #f3efe5;
+  --color-ink: #16201d;
+  --color-ink-soft: #5b6a65;
+
+  --font-display: var(--font-display), "Helvetica Neue", Arial, sans-serif;
+  --font-body: var(--font-body), system-ui, sans-serif;
+
+  --ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  --nav-h: 84px;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+  background: var(--color-ivory);
+}
+
+body {
+  background: #fff;
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-peacock-600);
+  color: var(--color-gold-200);
+}
+
+/* Everything below is component CSS. It lives in the `components` layer so that
+   Tailwind utilities (`hidden`, `text-*`, `bg-*`, …) always override it. */
+@layer components {
+
+/* ---------- typography primitives ---------- */
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+}
+
+.eyebrow {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+}
+
+.eyebrow-rule {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+.eyebrow-rule::before {
+  content: "";
+  width: 42px;
+  height: 1px;
+  background: var(--color-gold-500);
+}
+
+/* the signature two-tone headline: peacock → champagne */
+.grad-brand {
+  background: linear-gradient(
+    100deg,
+    var(--color-peacock-600) 0%,
+    var(--color-peacock-500) 22%,
+    var(--color-gold-500) 72%,
+    var(--color-gold-400) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.grad-gold {
+  background: linear-gradient(100deg, var(--color-gold-600), var(--color-gold-300) 60%, var(--color-gold-500));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- surfaces ---------- */
+
+.glass {
+  background: rgba(6, 37, 31, 0.78);
+  backdrop-filter: blur(18px) saturate(1.3);
+  -webkit-backdrop-filter: blur(18px) saturate(1.3);
+  border: 1px solid rgba(217, 185, 106, 0.28);
+}
+
+.glass-light {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(22, 32, 29, 0.08);
+}
+
+.hairline {
+  border: 1px solid rgba(22, 32, 29, 0.1);
+}
+
+/* ---------- buttons (one house style, everywhere) ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.95rem 1.1rem 0.95rem 1.6rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: -0.01em;
+  transition: transform 0.35s var(--ease-silk), box-shadow 0.35s var(--ease-silk),
+    background-color 0.35s var(--ease-silk), color 0.35s var(--ease-silk);
+  will-change: transform;
+}
+.btn:hover {
+  transform: translateY(-2px);
+}
+.btn:active {
+  transform: translateY(0) scale(0.985);
+}
+
+.btn-primary {
+  background: var(--color-peacock-600);
+  color: var(--color-gold-200);
+  box-shadow: 0 10px 30px -12px rgba(10, 58, 48, 0.75);
+}
+.btn-primary:hover {
+  background: var(--color-peacock-500);
+  box-shadow: 0 18px 40px -14px rgba(10, 58, 48, 0.85);
+}
+
+.btn-light {
+  background: #fff;
+  color: var(--color-ink);
+  box-shadow: 0 10px 30px -14px rgba(0, 0, 0, 0.45);
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, var(--color-gold-400), var(--color-gold-500));
+  color: var(--color-peacock-900);
+  box-shadow: 0 10px 30px -12px rgba(199, 154, 62, 0.6);
+}
+
+.btn-ghost {
+  border: 1px solid rgba(22, 32, 29, 0.16);
+  color: var(--color-ink);
+  background: transparent;
+}
+.btn-ghost:hover {
+  border-color: var(--color-peacock-600);
+  color: var(--color-peacock-600);
+}
+
+/* the circular arrow chip that sits inside every button */
+.btn-chip {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  flex: none;
+  transition: transform 0.35s var(--ease-silk);
+}
+.btn:hover .btn-chip {
+  transform: translate(2px, -2px) rotate(45deg);
+}
+.btn-primary .btn-chip {
+  background: var(--color-gold-400);
+  color: var(--color-peacock-900);
+}
+.btn-light .btn-chip,
+.btn-ghost .btn-chip {
+  background: var(--color-peacock-600);
+  color: var(--color-gold-200);
+}
+.btn-gold .btn-chip {
+  background: var(--color-peacock-900);
+  color: var(--color-gold-300);
+}
+
+/* ---------- chips / pills ---------- */
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 1.05rem;
+  border-radius: 999px;
+  border: 1px solid rgba(22, 32, 29, 0.14);
+  background: #fff;
+  font-size: 0.9rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: all 0.3s var(--ease-silk);
+}
+.chip:hover {
+  border-color: var(--color-gold-500);
+  transform: translateY(-1px);
+}
+.chip[data-active="true"] {
+  background: var(--color-peacock-600);
+  border-color: var(--color-peacock-600);
+  color: var(--color-gold-200);
+}
+.chip-count {
+  font-size: 0.72rem;
+  font-weight: 600;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 0.35rem;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: var(--color-ivory-200);
+  color: var(--color-ink-soft);
+}
+.chip[data-active="true"] .chip-count {
+  background: rgba(242, 220, 164, 0.2);
+  color: var(--color-gold-200);
+}
+
+}
+
+/* ---------- the gold ticker ---------- */
+
+@keyframes ticker-run {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: ticker-run 48s linear infinite;
+}
+.ticker-strip:hover .ticker-track {
+  animation-play-state: paused;
+}
+
+/* ---------- vertical marquee columns (muse film) ---------- */
+
+@keyframes col-up {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+@keyframes col-down {
+  from {
+    transform: translate3d(0, -50%, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+.col-up {
+  animation: col-up 42s linear infinite;
+}
+.col-down {
+  animation: col-down 42s linear infinite;
+}
+
+/* ---------- the gopuram (temple arch) frame ---------- */
+
+@layer components {
+/* clipPath lives in <GopuramClip/>; objectBoundingBox units so it scales */
+.arch {
+  clip-path: url(#gopuram-clip);
+}
+
+/* ---------- misc ---------- */
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.fade-x {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+}
+.fade-y {
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent);
+}
+
+.shimmer {
+  background: linear-gradient(
+    100deg,
+    transparent 20%,
+    rgba(242, 220, 164, 0.55) 45%,
+    rgba(242, 220, 164, 0.1) 55%,
+    transparent 80%
+  );
+  background-size: 220% 100%;
+  animation: shimmer-run 3.6s ease-in-out infinite;
+}
+@keyframes shimmer-run {
+  from {
+    background-position: 180% 0;
+  }
+  to {
+    background-position: -80% 0;
+  }
+}
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
