@@ -1,5 +1,7 @@
 // AUTO-GENERATED from the live Viswa Designers catalogue. Do not edit by hand.
 
+import { asset } from "./asset";
+
 export type Product = {
   id: number; slug: string; name: string; price: number; compareAt: number | null;
   group: string; groupLabel: string; metal: string;
@@ -22,7 +24,7 @@ export const GROUPS: { slug: string; label: string }[] = [
   { slug: "signature", label: "Signature Pieces" },
 ];
 
-export const PRODUCTS: Product[] = [
+const RAW: Product[] = [
   {"id": 33282, "slug": "danassu-earrings", "name": "Danassu Earrings", "price": 154046, "compareAt": null, "group": "earrings", "groupLabel": "Earrings", "metal": "Gold Sheet", "bestSeller": false, "bridal": false, "mens": false, "images": ["/p/danassu-earrings-0.png", "/p/danassu-earrings-1.png", "/p/danassu-earrings-2.png"], "craft": "Hand-set kempu and pearl work on a 24K gold-sheet body.", "sizes": ["One size"], "weight": 6.33},
   {"id": 33279, "slug": "chandhbalis-square", "name": "Chandhbalis Square", "price": 33199, "compareAt": null, "group": "earrings", "groupLabel": "Earrings", "metal": "Gold Sheet", "bestSeller": false, "bridal": false, "mens": false, "images": ["/p/chandhbalis-square-0.jpg"], "craft": "Hand-set kempu and pearl work on a 24K gold-sheet body.", "sizes": ["One size"], "weight": 2.31},
   {"id": 33270, "slug": "navaratna-bracelete-unisex", "name": "NAVARATNA BRACELETE (unisex)", "price": 19921, "compareAt": null, "group": "bangles", "groupLabel": "Bangles & Bracelets", "metal": "Gold Sheet", "bestSeller": true, "bridal": false, "mens": false, "images": ["/p/navaratna-bracelete-unisex-0.png", "/p/navaratna-bracelete-unisex-1.png", "/p/navaratna-bracelete-unisex-2.png"], "craft": "Rounded inner edge so it slips on without catching.", "sizes": ["2.4", "2.6", "2.8", "2.10"], "weight": 1.86},
@@ -181,6 +183,9 @@ export const PRODUCTS: Product[] = [
   {"id": 10050, "slug": "black-beads-with-pendent", "name": "Black Beads with Pendent", "price": 159357, "compareAt": null, "group": "blackbeads", "groupLabel": "Black Beads", "metal": "Gold Sheet", "bestSeller": false, "bridal": false, "mens": false, "images": ["/p/black-beads-with-pendent-0.jpg", "/p/black-beads-with-pendent-1.jpg"], "craft": "Traditional nalla pusalu strung on a reinforced thread.", "sizes": ["18\"", "20\"", "24\""], "weight": 6.51},
   {"id": 10002, "slug": "earrings", "name": "Earrings", "price": 15936, "compareAt": null, "group": "earrings", "groupLabel": "Earrings", "metal": "Gold Sheet", "bestSeller": false, "bridal": false, "mens": false, "images": ["/p/earrings-0.jpg", "/p/earrings-1.jpg", "/p/earrings-2.jpg"], "craft": "Hand-set kempu and pearl work on a 24K gold-sheet body.", "sizes": ["One size"], "weight": 1.73},
 ];
+
+/* file paths carry the base path, so the same catalogue works on GitHub Pages */
+export const PRODUCTS: Product[] = RAW.map((p) => ({ ...p, images: p.images.map(asset) }));
 
 export const bySlug = (slug: string) => PRODUCTS.find((p) => p.slug === slug);
 export const inGroup = (g: string) => PRODUCTS.filter((p) => p.group === g);

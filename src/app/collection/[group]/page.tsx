@@ -4,10 +4,8 @@ import { PageHead } from "@/components/PageHead";
 import { ShopGrid } from "@/components/ShopGrid";
 import { GROUPS, inGroup } from "@/lib/catalog";
 
-/* Every page of this route is prerendered from the in-memory catalogue, and all of
-   its content depends on the slug, so there is no shared shell to show first. */
-export const instant = false;
-export const ensureStatic = "navigation";
+/* every page is prerendered; anything not in the catalogue is a 404 (needed for static export) */
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return GROUPS.map((g) => ({ group: g.slug }));

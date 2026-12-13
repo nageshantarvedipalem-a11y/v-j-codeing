@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { Ticker } from "../Ticker";
 import { Arrow } from "../Icons";
 import { BRAND, HERO_LINES } from "@/lib/site";
+import { asset } from "@/lib/asset";
 
 /** the showroom film's length; the headline changes once per equal share of it.
     Phones play the shorter model film, so there the same share runs on a timer. */
@@ -14,8 +15,8 @@ const SHARE = FILM / HERO_LINES.length;
 
 /** the client's own footage: Deepthi wearing the Designer Haram, from the
     Viswa Designers YouTube channel, cut and graded for the hero */
-const MODEL = { src: "/hero/model.mp4", poster: "/hero/model-poster.jpg" };
-const MACRO = { src: "/hero/macro.mp4", poster: "/hero/macro-poster.jpg" };
+const MODEL = { src: asset("/hero/model.mp4"), poster: asset("/hero/model-poster.jpg") };
+const MACRO = { src: asset("/hero/macro.mp4"), poster: asset("/hero/macro-poster.jpg") };
 
 /** the curtain in Intro.tsx is fully open at ~2.45s; the shoot walks in just behind it */
 const ENTRY = 1.75;
@@ -93,8 +94,8 @@ export function Hero() {
           ref={video}
           className="h-full w-full object-cover object-center"
           key={narrow ? "model" : "showroom"}
-          src={narrow ? MODEL.src : "/hero/showroom.mp4"}
-          poster={narrow ? MODEL.poster : "/hero/showroom-poster.jpg"}
+          src={narrow ? MODEL.src : asset("/hero/showroom.mp4")}
+          poster={narrow ? MODEL.poster : asset("/hero/showroom-poster.jpg")}
           autoPlay
           muted
           loop
