@@ -1,4 +1,4 @@
-import { PRODUCTS, inGroup, type Product } from "./catalog";
+import { PRODUCTS, STORE_CATEGORIES, inGroup, tidyName, type Product } from "./catalog";
 
 /* The hero film runs three scenes; the headline changes with them. */
 export const HERO_LINES: { lead: string; accent: string }[] = [
@@ -33,7 +33,7 @@ export const NAV = [
 ];
 
 export const TICKER = [
-  ["STYLE THE SET", "Six pieces, styled head to toe"],
+  ["STYLE THE SET", "Every collection, only what is in stock"],
   ["24K GOLDSHEET", "Pure gold sheet over a copper core"],
   ["THE RAIL", "Browse the full tray of gold"],
   ["BRIDAL", "Heirloom sets for the muhurtham"],
@@ -64,45 +64,64 @@ export const MOODS: Mood[] = [
 ];
 
 /* ---------------------------------------------------------------
-   Style the Set — eight complete looks built from the real catalogue
+   Style the Set — one set per store category, in stock only.
+   Built from the WooCommerce sync, so a category with nothing in stock
+   drops out, and comes back (or a new one appears) on the next build.
    --------------------------------------------------------------- */
 
-export type Look = {
+export type StoreSet = {
   id: string;
   name: string;
   occasion: string;
+  cover: string;
   slugs: string[];
 };
 
-/** deterministic picker that never repeats a piece inside one look */
-function buildLooks(): Look[] {
-  const defs: { name: string; occasion: string; recipe: string[] }[] = [
-    { name: "Muhurtham Gold", occasion: "The wedding morning", recipe: ["harams", "necklaces", "earrings", "hairpins", "bangles", "blackbeads"] },
-    { name: "Kempu Evening", occasion: "Reception", recipe: ["necklaces", "earrings", "lockets", "bangles", "hairpins"] },
-    { name: "Pearl & Emerald", occasion: "Sangeet", recipe: ["necklaces", "earrings", "chains", "bangles"] },
-    { name: "Temple Classic", occasion: "Festival pooja", recipe: ["harams", "earrings", "lockets", "hairpins"] },
-    { name: "Everyday Light", occasion: "Office to dinner", recipe: ["chains", "studs", "lockets", "nosepins"] },
-    { name: "Nalla Pusalu", occasion: "After the wedding", recipe: ["blackbeads", "studs", "bangles", "lockets"] },
-    { name: "Half-Saree Day", occasion: "Langa voni", recipe: ["necklaces", "earrings", "hairpins", "bangles"] },
-    { name: "Silver Morning", occasion: "Quiet days", recipe: ["studs", "chains", "nosepins", "lockets"] },
-  ];
+function buildSets(): StoreSet[] {
+  const parents = new Set(STORE_CATEGORIES.map((c) => c.parent).filter(Boolean));
+  // the store files the same thing under several parents ("Earrings" three
+  // times, "Necklace"/"Necklaces"): one set per name
+  const byKey = new Map<string, { names: string[]; ids: number[]; image: string | null; parent: boolean }>();
+  for (const c of STORE_CATEGORIES) {
+    const key = c.name.toLowerCase().replace(/[^a-z]/g, "").replace(/s$/, "");
+    if (!key || key === "uncategorized") continue;
+    const g = byKey.get(key) ?? { names: [], ids: [], image: null, parent: false };
+    g.names.push(c.name);
+    g.ids.push(c.id);
+    g.image ??= c.image;
+    g.parent ||= parents.has(c.id);
+    byKey.set(key, g);
+  }
 
-  const cursor: Record<string, number> = {};
-  return defs.map((d, i) => {
-    const slugs: string[] = [];
-    for (const g of d.recipe) {
-      const pool = inGroup(g);
-      if (!pool.length) continue;
-      const c = cursor[g] ?? 0;
-      const item = pool[c % pool.length];
-      cursor[g] = c + 1;
-      if (!slugs.includes(item.slug)) slugs.push(item.slug);
-    }
-    return { id: `look-${i + 1}`, name: d.name, occasion: d.occasion, slugs };
+  const sets = [...byKey.entries()].flatMap(([key, g]) => {
+    const pieces = PRODUCTS.filter((p) => p.storeCategories?.some((id) => g.ids.includes(id)));
+    if (!pieces.length) return [];
+    // prefer the store's mixed-case spelling ("Black Beads" over "BLACK BEADS"),
+    // and the fuller one ("Necklaces" over "Necklace")
+    const mixed = g.names.filter((n) => n !== n.toUpperCase() && n !== n.toLowerCase());
+    const name = tidyName(
+      (mixed.length ? mixed : g.names).reduce((a, b) => (b.length > a.length ? b : a)),
+    );
+    return [
+      {
+        id: `set-${key}`,
+        name,
+        occasion: `${pieces.length} ${pieces.length === 1 ? "piece" : "pieces"} in stock`,
+        cover: g.image ?? pieces[0].images[0],
+        slugs: pieces.map((p) => p.slug),
+        parent: g.parent,
+      },
+    ];
   });
+
+  // specific categories first, biggest first; the umbrella ones (Gold Sheet
+  // Jewellery, Silver Jewellery, Best Sellers) close the ring
+  return sets
+    .sort((a, b) => Number(a.parent) - Number(b.parent) || b.slugs.length - a.slugs.length)
+    .map(({ id, name, occasion, cover, slugs }) => ({ id, name, occasion, cover, slugs }));
 }
 
-export const LOOKS: Look[] = buildLooks();
+export const SETS: StoreSet[] = buildSets();
 
 /* ---------------------------------------------------------------
    Pick a Piece — bold colour cards

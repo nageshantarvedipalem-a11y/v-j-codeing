@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { LOOKS } from "@/lib/site";
+import { SETS } from "@/lib/site";
 import { PRODUCTS } from "@/lib/catalog";
 import { inr, clamp, wrap } from "@/lib/format";
 import { useStore } from "@/lib/store";
@@ -21,8 +21,8 @@ export function StyleTheSet() {
   const pointer = useRef<{ id: number; x: number } | null>(null);
   const { add, addMany, toggleWish, isWished } = useStore();
 
-  const n = LOOKS.length;
-  const look = LOOKS[index];
+  const n = SETS.length;
+  const look = SETS[Math.min(index, n - 1)];
   const pieces = look.slugs
     .map((s) => PRODUCTS.find((p) => p.slug === s))
     .filter((p): p is NonNullable<typeof p> => !!p);
@@ -85,14 +85,14 @@ export function StyleTheSet() {
               eyebrow="Styled head to toe"
               lead="Style the"
               accent="Set."
-              note="Eight complete sets, pulled from the shelf and photographed together. Drag the stage to change the look."
+              note="Every collection in the store, showing only the pieces in stock right now. Drag the stage to change the set."
             />
 
             <div
               ref={trackRef}
               tabIndex={0}
               role="group"
-              aria-label="Look carousel. Use the left and right arrow keys."
+              aria-label="Set carousel. Use the left and right arrow keys."
               onWheel={onWheel}
               onPointerDown={onPointerDown}
               onPointerMove={onPointerMove}
@@ -101,7 +101,7 @@ export function StyleTheSet() {
               className="relative h-[clamp(380px,52vw,560px)] cursor-grab touch-pan-y select-none overflow-hidden outline-none active:cursor-grabbing"
               style={{ perspective: "1600px" }}
             >
-              {LOOKS.map((l, i) => {
+              {SETS.map((l, i) => {
                 // signed distance from centre, wrapped so the ring is seamless
                 let d = i - index;
                 if (d > n / 2) d -= n;
@@ -111,9 +111,6 @@ export function StyleTheSet() {
                 const abs = Math.abs(d);
                 if (abs > 3.2) return null;
 
-                const hero = PRODUCTS.find((p) => p.slug === l.slugs[0]);
-                if (!hero) return null;
-
                 const isCentre = Math.round(d) === 0;
 
                 return (
@@ -121,7 +118,7 @@ export function StyleTheSet() {
                     type="button"
                     key={l.id}
                     onClick={() => !isCentre && setIndex(i)}
-                    aria-label={`${l.name}, look ${i + 1} of ${n}`}
+                    aria-label={`${l.name}, set ${i + 1} of ${n}`}
                     aria-current={isCentre}
                     tabIndex={isCentre ? 0 : -1}
                     className="absolute left-1/2 top-1/2 block origin-center"
@@ -142,7 +139,7 @@ export function StyleTheSet() {
                   >
                     <span className="relative block aspect-[3/4.1] overflow-hidden rounded-[26px] bg-ivory-200 shadow-[0_38px_70px_-34px_rgba(4,24,20,.6)]">
                       <Image
-                        src={hero.images[0]}
+                        src={l.cover}
                         alt=""
                         fill
                         draggable={false}
@@ -176,7 +173,7 @@ export function StyleTheSet() {
             <div className="mt-5 flex items-center gap-4">
               <button
                 onClick={() => go(-1)}
-                aria-label="Previous look"
+                aria-label="Previous set"
                 className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-ink/14 transition-all duration-300 hover:border-peacock-600 hover:text-peacock-600"
               >
                 <ArrowLeft />
@@ -200,7 +197,7 @@ export function StyleTheSet() {
               </div>
               <button
                 onClick={() => go(1)}
-                aria-label="Next look"
+                aria-label="Next set"
                 className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-ink/14 transition-all duration-300 hover:border-peacock-600 hover:text-peacock-600"
               >
                 <ArrowRight />
@@ -213,7 +210,9 @@ export function StyleTheSet() {
             <div className="rounded-[28px] border border-ink/10 bg-ivory p-5">
               <div className="mb-4 flex items-baseline justify-between">
                 <h3 className="display text-xl">In this set</h3>
-                <span className="text-sm text-ink-soft">{pieces.length} pieces</span>
+                <span className="text-sm text-ink-soft">
+                  {pieces.length} {pieces.length === 1 ? "piece" : "pieces"}
+                </span>
               </div>
 
               <AnimatePresence mode="wait">
@@ -223,7 +222,7 @@ export function StyleTheSet() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -10 }}
                   transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                  className="grid gap-1"
+                  className="-mr-2 grid max-h-[min(56vh,440px)] gap-1 overflow-y-auto overscroll-contain pr-2 [scrollbar-color:rgba(14,82,68,.35)_transparent] [scrollbar-width:thin]"
                 >
                   {pieces.map((p, i) => (
                     <li
@@ -276,6 +275,12 @@ export function StyleTheSet() {
                   ))}
                 </motion.ul>
               </AnimatePresence>
+              {pieces.length > 5 && (
+                <p className="mt-2 flex items-center justify-center gap-2 text-[0.75rem] text-ink-soft">
+                  <span className="inline-block h-1.5 w-1.5 rounded-full bg-gold-500" />
+                  Scroll the list for all {pieces.length}
+                </p>
+              )}
 
               <div className="mt-5 border-t border-ink/10 pt-4">
                 <div className="flex items-end justify-between">

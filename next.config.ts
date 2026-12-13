@@ -15,7 +15,10 @@ const nextConfig: NextConfig = {
         trailingSlash: true,
         images: { unoptimized: true },
       }
-    : {}),
+    : {
+        // pieces new to the store use its own photos until they get local ones
+        images: { remotePatterns: [{ protocol: "https", hostname: "viswajewels.com" }] },
+      }),
   turbopack: {
     rules: {
       "*.css": {

@@ -3,6 +3,10 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  # re-read the store every hour, so stock changes and new categories go live
+  schedule:
+    - cron: "17 * * * *"
+  # "Run workflow" on the Actions tab refreshes the store data straight away
   workflow_dispatch:
 
 permissions:
@@ -24,6 +28,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Sync in-stock products and categories from the store
+        run: node scripts/sync-woo.mjs
       - name: Build static export
         run: npx next build
         env:

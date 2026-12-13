@@ -1,12 +1,19 @@
-// AUTO-GENERATED from the live Viswa Designers catalogue. Do not edit by hand.
+// The RAW list below was generated from the live Viswa Designers catalogue: it
+// holds each piece's local photos, craft note, sizes and flags. What is actually
+// on sale comes from the store itself: src/data/woo.json, refreshed from the
+// WooCommerce Store API before every build (scripts/sync-woo.mjs). PRODUCTS is
+// the store's in-stock list, filled in from RAW by product id.
 
 import { asset } from "./asset";
+import woo from "../data/woo.json";
 
 export type Product = {
   id: number; slug: string; name: string; price: number; compareAt: number | null;
   group: string; groupLabel: string; metal: string;
   bestSeller: boolean; bridal: boolean; mens: boolean;
   images: string[]; craft: string; sizes: string[]; weight: number;
+  /** WooCommerce category ids this piece is filed under */
+  storeCategories?: number[];
 };
 
 export const GROUPS: { slug: string; label: string }[] = [
@@ -184,8 +191,103 @@ const RAW: Product[] = [
   {"id": 10002, "slug": "earrings", "name": "Earrings", "price": 15936, "compareAt": null, "group": "earrings", "groupLabel": "Earrings", "metal": "Gold Sheet", "bestSeller": false, "bridal": false, "mens": false, "images": ["/p/earrings-0.jpg", "/p/earrings-1.jpg", "/p/earrings-2.jpg"], "craft": "Hand-set kempu and pearl work on a 24K gold-sheet body.", "sizes": ["One size"], "weight": 1.73},
 ];
 
+/* ------------------------------------------------------------------
+   The live store: only what is in stock, in the store's own order
+   ------------------------------------------------------------------ */
+
+export type StoreCategory = { id: number; name: string; slug: string; parent: number; image: string | null };
+type StoreProduct = (typeof woo.products)[number];
+
+export const STORE_CATEGORIES: StoreCategory[] = woo.categories.map((c) => ({
+  ...c,
+  name: decode(c.name),
+}));
+export const STORE_SYNCED_AT = woo.syncedAt;
+
+function decode(s: string) {
+  return s
+    .replace(/&amp;/g, "&")
+    .replace(/&#0?39;|&apos;/g, "'")
+    .replace(/&quot;/g, '"')
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">");
+}
+
+/** "DANASSU EARRINGS" -> "Danassu Earrings"; mixed-case names are left alone */
+export function tidyName(s: string) {
+  const t = decode(s).trim();
+  if (t !== t.toUpperCase() && t !== t.toLowerCase()) return t;
+  return t.toLowerCase().replace(/(^|[\s(/-])([a-z])/g, (_, a: string, b: string) => a + b.toUpperCase());
+}
+
+const GROUP_RULES: [RegExp, string][] = [
+  [/stud/i, "studs"],
+  [/ear|buttalu|jhumk|chandbal|chandhbal/i, "earrings"],
+  [/haram/i, "harams"],
+  [/neck|chock|chok/i, "necklaces"],
+  [/black ?bead|nalla/i, "blackbeads"],
+  [/chain|mala/i, "chains"],
+  [/locket|pend/i, "lockets"],
+  [/bangle|bracelet|kada/i, "bangles"],
+  [/hair|surya|chandra/i, "hairpins"],
+  [/nose/i, "nosepins"],
+  [/rakhi/i, "rakhis"],
+];
+
+const CRAFT: Record<string, string> = {
+  earrings: "Hand-set kempu and pearl work on a 24K gold-sheet body.",
+  studs: "Feather-light studs, screw-back finish, made for all-day wear.",
+  necklaces: "Nakshi detailing with an adjustable dori for a clean sit.",
+  harams: "Long temple haram in 24K gold sheet over a copper core.",
+  chains: "Everyday chain with a tested clasp and a soft antique polish.",
+  blackbeads: "Traditional nalla pusalu strung on a reinforced thread.",
+  lockets: "A pendant cast in 24K gold sheet with a fine antique finish.",
+  bangles: "Rounded inner edge so it slips on without catching.",
+  hairpins: "Surya-chandra pair with secure pin backs for heavy hair.",
+  nosepins: "A small nose pin with a secure screw back.",
+  rakhis: "A festive rakhi finished in 24K gold sheet.",
+  signature: "24K gold sheet over a high-quality copper base.",
+};
+
+const RAW_BY_ID = new Map(RAW.map((p) => [p.id, p]));
+const CAT_BY_ID = new Map(STORE_CATEGORIES.map((c) => [c.id, c]));
+const FALLBACK_IMAGE = "/hero/macro-poster.jpg";
+
+function fromStore(w: StoreProduct): Product {
+  const cats = w.categories.map((id) => CAT_BY_ID.get(id)?.name ?? "");
+  const compareAt = w.regular > w.price ? w.regular : null;
+  const known = RAW_BY_ID.get(w.id);
+  if (known) {
+    // the catalogue's photos and copy, the store's current price and address
+    return { ...known, slug: w.slug, price: w.price, compareAt, storeCategories: w.categories };
+  }
+  const text = `${w.name} ${cats.join(" ")}`;
+  const group = GROUP_RULES.find(([re]) => re.test(text))?.[1] ?? "signature";
+  return {
+    id: w.id,
+    slug: w.slug,
+    name: tidyName(w.name),
+    price: w.price,
+    compareAt,
+    group,
+    groupLabel: GROUPS.find((g) => g.slug === group)?.label ?? "Signature Pieces",
+    metal: cats.some((c) => /silver/i.test(c)) ? "Silver" : "Gold Sheet",
+    bestSeller: cats.some((c) => /best ?seller/i.test(c)),
+    bridal: cats.some((c) => /bridal/i.test(c)),
+    mens: cats.some((c) => /\bmen/i.test(c)),
+    images: w.images.length ? w.images : [FALLBACK_IMAGE],
+    craft: w.summary || CRAFT[group],
+    sizes: ["One size"],
+    weight: 0,
+    storeCategories: w.categories,
+  };
+}
+
 /* file paths carry the base path, so the same catalogue works on GitHub Pages */
-export const PRODUCTS: Product[] = RAW.map((p) => ({ ...p, images: p.images.map(asset) }));
+export const PRODUCTS: Product[] = woo.products.map(fromStore).map((p) => ({
+  ...p,
+  images: p.images.map(asset),
+}));
 
 export const bySlug = (slug: string) => PRODUCTS.find((p) => p.slug === slug);
 export const inGroup = (g: string) => PRODUCTS.filter((p) => p.group === g);
