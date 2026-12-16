@@ -8,11 +8,11 @@ name: Build and deploy to Hostinger
 #
 # Secrets (repo -> Settings -> Secrets and variables -> Actions):
 #   FTP_SERVER    Hostinger FTP host (46.202.161.22)
-#   FTP_USERNAME  an FTP account whose folder is public_html/demo
-#   FTP_PASSWORD  that account's password (set by the site owner)
+#   FTP_USERNAME  the FTP login (main account, or one limited to public_html/demo)
+#   FTP_PASSWORD  that login's password (set by the site owner)
 # Variables (optional):
-#   FTP_DIR       folder on the server, relative to the FTP login (default ./)
-#   FTP_PROTOCOL  ftps (default) or ftp
+#   FTP_DIR       folder on the server, relative to the FTP login; found
+#                 automatically when unset (public_html/demo/ or ./)
 
 on:
   push:
@@ -70,6 +70,38 @@ jobs:
             echo "run=true" >> "$GITHUB_OUTPUT"
           fi
 
+      # fail fast on a bad login, and find where demo.viswajewels.com lives
+      # relative to this FTP login
+      - name: Check FTP login and find the demo folder
+        id: ftp
+        if: steps.go.outputs.run == 'true'
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_DIR: ${{ vars.FTP_DIR }}
+        run: |
+          ls_root() { curl -sS --max-time 40 "$@" --user "$FTP_USERNAME:$FTP_PASSWORD" --list-only "ftp://$FTP_SERVER/" | tr -d '\r'; }
+          if list=$(ls_root --ssl-reqd --insecure); then
+            proto=ftps
+          elif list=$(ls_root); then
+            proto=ftp
+            echo "::warning::FTP over TLS was refused; uploading over plain FTP"
+          else
+            echo "::error::Could not log in to FTP as $FTP_USERNAME. Check the FTP_USERNAME and FTP_PASSWORD secrets."
+            exit 1
+          fi
+          echo "FTP root holds: $(echo "$list" | tr '\n' ' ')"
+          dir="$FTP_DIR"
+          if [ -z "$dir" ]; then
+            if echo "$list" | grep -qx public_html; then dir="public_html/demo/"
+            elif echo "$list" | grep -qx domains; then dir="domains/viswajewels.com/public_html/demo/"
+            else dir="./"; fi
+          fi
+          echo "Uploading over $proto to $dir"
+          echo "protocol=$proto" >> "$GITHUB_OUTPUT"
+          echo "dir=$dir" >> "$GITHUB_OUTPUT"
+
       - name: Install
         if: steps.go.outputs.run == 'true'
         run: npm ci
@@ -94,10 +126,12 @@ jobs:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ${{ vars.FTP_PROTOCOL || 'ftps' }}
+          protocol: ${{ steps.ftp.outputs.protocol }}
+          # Hostinger's FTP certificate is issued for its hostname, not the IP
+          security: loose
           port: 21
           local-dir: ./out/
-          server-dir: ${{ vars.FTP_DIR || './' }}
+          server-dir: ${{ steps.ftp.outputs.dir }}
           timeout: 120000
 
       - name: Check the live site
