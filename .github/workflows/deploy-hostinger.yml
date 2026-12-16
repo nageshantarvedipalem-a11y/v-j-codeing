@@ -1,0 +1,121 @@
+name: Build and deploy to Hostinger
+
+# CI/CD for demo.viswajewels.com:
+#   push to main   -> lint, build -> upload to Hostinger by FTP
+#   every hour     -> re-read the store; rebuild and upload only if stock,
+#                     prices or categories changed
+#   Run workflow   -> force a full rebuild and upload
+#
+# Secrets (repo -> Settings -> Secrets and variables -> Actions):
+#   FTP_SERVER    Hostinger FTP host (46.202.161.22)
+#   FTP_USERNAME  an FTP account whose folder is public_html/demo
+#   FTP_PASSWORD  that account's password (set by the site owner)
+# Variables (optional):
+#   FTP_DIR       folder on the server, relative to the FTP login (default ./)
+#   FTP_PROTOCOL  ftps (default) or ftp
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-hostinger
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: hostinger-demo
+      url: https://demo.viswajewels.com
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Sync in-stock products and categories from the store
+        run: node scripts/sync-woo.mjs
+
+      # the store data without its timestamp: if it hasn't changed since the
+      # last deploy, the hourly run has nothing to publish
+      - name: Fingerprint store data
+        id: store
+        run: echo "hash=$(jq -S 'del(.syncedAt)' src/data/woo.json | sha256sum | cut -c1-16)" >> "$GITHUB_OUTPUT"
+
+      - name: Was this store data already deployed?
+        id: seen
+        if: github.event_name == 'schedule'
+        uses: actions/cache/restore@v4
+        with:
+          path: .deployed-store
+          key: deployed-store-${{ steps.store.outputs.hash }}
+          lookup-only: true
+
+      - name: Decide
+        id: go
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "${{ steps.seen.outputs.cache-hit }}" = "true" ]; then
+            echo "Store unchanged since the last deploy; nothing to publish."
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Install
+        if: steps.go.outputs.run == 'true'
+        run: npm ci
+
+      - name: Lint and type-check
+        if: steps.go.outputs.run == 'true'
+        run: |
+          npx eslint src
+          npx tsc --noEmit
+
+      - name: Build static site
+        if: steps.go.outputs.run == 'true'
+        run: npx next build
+        env:
+          STATIC_EXPORT: "true"
+          NEXT_PUBLIC_BASE_PATH: ""
+
+      - name: Upload to Hostinger
+        if: steps.go.outputs.run == 'true'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ${{ vars.FTP_PROTOCOL || 'ftps' }}
+          port: 21
+          local-dir: ./out/
+          server-dir: ${{ vars.FTP_DIR || './' }}
+          timeout: 120000
+
+      - name: Check the live site
+        if: steps.go.outputs.run == 'true'
+        run: |
+          for path in / /shop/ /hero/model.mp4; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" "https://demo.viswajewels.com$path")
+            echo "$path -> $code"
+            [ "$code" = "200" ] || exit 1
+          done
+
+      - name: Remember this store data
+        if: steps.go.outputs.run == 'true'
+        run: mkdir -p .deployed-store && echo "${{ steps.store.outputs.hash }}" > .deployed-store/hash
+
+      - name: Save store fingerprint
+        if: steps.go.outputs.run == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: .deployed-store
+          key: deployed-store-${{ steps.store.outputs.hash }}

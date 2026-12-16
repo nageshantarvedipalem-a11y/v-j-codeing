@@ -1,5 +1,5 @@
 {
- "syncedAt": "2026-12-13T03:50:07.357Z",
+ "syncedAt": "2026-12-16T15:10:10.101Z",
  "store": "https://viswajewels.com",
  "categories": [
   {
@@ -229,11 +229,157 @@
  ],
  "products": [
   {
+   "id": 34217,
+   "slug": "plain-bangles",
+   "name": "PLAIN BANGLES",
+   "price": 29691,
+   "regular": 29691,
+   "images": [
+    "https://viswajewels.com/wp-content/uploads/2026/12/Golden-Bangles-on-Emerald-Velvet-1.png",
+    "https://viswajewels.com/wp-content/uploads/2026/12/Gold-Bangles-on-Emerald-Velvet-3.png",
+    "https://viswajewels.com/wp-content/uploads/2026/12/Golden-Bangles-on-Emerald-Velvet-2.png"
+   ],
+   "categories": [
+    311,
+    305
+   ],
+   "summary": "",
+   "permalink": "https://viswajewels.com/product/plain-bangles/"
+  },
+  {
+   "id": 34213,
+   "slug": "navaratna-chain-necklace",
+   "name": "NAVARATNA CHAIN NECKLACE",
+   "price": 51015,
+   "regular": 51015,
+   "images": [
+    "https://viswajewels.com/wp-content/uploads/2026/12/99GO104-7868b1f8.jpg",
+    "https://viswajewels.com/wp-content/uploads/2026/12/99GO104-a72dd344.jpg",
+    "https://viswajewels.com/wp-content/uploads/2026/12/99GO104-80a00044.jpg"
+   ],
+   "categories": [],
+   "summary": "",
+   "permalink": "https://viswajewels.com/product/navaratna-chain-necklace/"
+  },
+  {
+   "id": 34211,
+   "slug": "test-product",
+   "name": "TEST PRODUCT",
+   "price": 100,
+   "regular": 100,
+   "images": [],
+   "categories": [],
+   "summary": "",
+   "permalink": "https://viswajewels.com/product/test-product/"
+  },
+  {
+   "id": 34199,
+   "slug": "ruby-emerald-ladies-kada",
+   "name": "RUBY EMERALD LADIES KADA",
+   "price": 33741,
+   "regular": 33741,
+   "images": [
+    "https://viswajewels.com/wp-content/uploads/2026/12/Emerald-velvet-gold-bangle-2.png",
+    "https://viswajewels.com/wp-content/uploads/2026/12/Jeweled-Gold-Bangle-on-Emerald-Velvet-4-1.png",
+    "https://viswajewels.com/wp-content/uploads/2026/12/Emerald-velvet-gold-bangle-2.png"
+   ],
+   "categories": [
+    311,
+    347,
+    305
+   ],
+   "summary": "",
+   "permalink": "https://viswajewels.com/product/ruby-emerald-ladies-kada/"
+  },
+  {
+   "id": 34187,
+   "slug": "diamond-cut-nati-bangles",
+   "name": "DIAMOND CUT NATI BANGLES",
+   "price": 40481,
+   "regular": 40481,
+   "images": [
+    "https://viswajewels.com/wp-content/uploads/2026/12/exec-c48d1d5a-9aa3-4b31-a5e3-d67c510338be.png",
+    "https://viswajewels.com/wp-content/uploads/2026/12/exec-f9c7b6e8-8fc9-4db8-8582-775e05eef0ae.png",
+    "https://viswajewels.com/wp-content/uploads/2026/12/exec-45ce81c3-4d4c-4dba-8dfa-01a306f4dea8.png"
+   ],
+   "categories": [
+    311,
+    305
+   ],
+   "summary": "",
+   "permalink": "https://viswajewels.com/product/diamond-cut-nati-bangles/"
+  },
+  {
+   "id": 34155,
+   "slug": "lakshmi-buttalu-earrings",
+   "name": "LAKSHMI BUTTALU",
+   "price": 81036,
+   "regular": 81036,
+   "images": [
+    "https://viswajewels.com/wp-content/uploads/2026/12/99GO103-1099cca0.jpg",
+    "https://viswajewels.com/wp-content/uploads/2026/12/99GO103-5a685e9c.jpg",
+    "https://viswajewels.com/wp-content/uploads/2026/12/99GO103-f221c38a.jpg"
+   ],
+   "categories": [],
+   "summary": "",
+   "permalink": "https://viswajewels.com/product/lakshmi-buttalu-earrings/"
+  },
+  {
+   "id": 34150,
+   "slug": "moon-pattern-earrings",
+   "name": "MOON PATTERN EARRINGS",
+   "price": 80958,
+   "regular": 80958,
+   "images": [
+    "https://viswajewels.com/wp-content/uploads/2026/12/99GO102-3f0f5f52.jpg",
+    "https://viswajewels.com/wp-content/uploads/2026/12/99GO102-58922cf6.jpg",
+    "https://viswajewels.com/wp-content/uploads/2026/12/99GO102-e8583834.jpg"
+   ],
+   "categories": [],
+   "summary": "",
+   "permalink": "https://viswajewels.com/product/moon-pattern-earrings/"
+  },
+  {
+   "id": 34144,
+   "slug": "ruby-emerald-blackbeads",
+   "name": "RUBY EMERALD BLACKBEADS",
+   "price": 14842,
+   "regular": 14842,
+   "images": [
+    "https://viswajewels.com/wp-content/uploads/2026/12/99GO102-7f9e4293.jpg",
+    "https://viswajewels.com/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-14-at-12.21.50-scaled.jpeg",
+    "https://viswajewels.com/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-14-at-12.21.49-2-scaled.jpeg"
+   ],
+   "categories": [
+    305
+   ],
+   "summary": "",
+   "permalink": "https://viswajewels.com/product/ruby-emerald-blackbeads/"
+  },
+  {
+   "id": 34120,
+   "slug": "no-title",
+   "name": "DIAMOND GOPURAM EARRINGS",
+   "price": 13501,
+   "regular": 13501,
+   "images": [
+    "https://viswajewels.com/wp-content/uploads/2026/12/Emerald-Velvet-Pearl-Drop-Earrings-1-1.png",
+    "https://viswajewels.com/wp-content/uploads/2026/12/Emerald-green-gold-drop-earrings-10.png",
+    "https://viswajewels.com/wp-content/uploads/2026/12/Gold-pearl-drop-earrings-with-clear-stones-6.png"
+   ],
+   "categories": [
+    306,
+    305
+   ],
+   "summary": "",
+   "permalink": "https://viswajewels.com/product/no-title/"
+  },
+  {
    "id": 33282,
    "slug": "danassu-earrings",
    "name": "DANASSU EARRINGS",
-   "price": 154046,
-   "regular": 154046,
+   "price": 156519,
+   "regular": 156519,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/12/Ornate-Ruby-and-Pearl-Gold-Chandelier-Earrings-4.png",
     "https://viswajewels.com/wp-content/uploads/2026/12/Ornate-Gold-Chandelier-Earrings-on-Emerald-Velvet.png",
@@ -250,8 +396,8 @@
    "id": 33279,
    "slug": "chandhbalis-square",
    "name": "CHANDHBALIS SQUARE",
-   "price": 33199,
-   "regular": 33199,
+   "price": 33733,
+   "regular": 33733,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-09-at-22.51.11.jpeg"
    ],
@@ -266,8 +412,8 @@
    "id": 33270,
    "slug": "navaratna-bracelete-unisex",
    "name": "NAVARATNA BRACELETE (unisex)",
-   "price": 19921,
-   "regular": 19921,
+   "price": 20241,
+   "regular": 20241,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/12/Nine-Bead-Navratan-Bracelet-on-Emerald-Satin-3.png",
     "https://viswajewels.com/wp-content/uploads/2026/12/Navratan-bracelet-on-emerald-satin-2.png",
@@ -285,8 +431,8 @@
    "id": 33228,
    "slug": "single-studs",
    "name": "SINGLE STUDS",
-   "price": 6911,
-   "regular": 6911,
+   "price": 7021,
+   "regular": 7021,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/12/Ruby-Pink-Gold-Stud-Earrings.png",
     "https://viswajewels.com/wp-content/uploads/2026/12/Ruby-Pink-Gold-Stud-Earrings.png",
@@ -304,8 +450,8 @@
    "id": 33206,
    "slug": "flower-with-droplet-earrings",
    "name": "FLOWER WITH DROPLET EARRINGS",
-   "price": 9961,
-   "regular": 9961,
+   "price": 10121,
+   "regular": 10121,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/12/Floral-Gold-Earrings-on-Emerald-Velvet-1.png",
     "https://viswajewels.com/wp-content/uploads/2026/12/Gold-Flower-Dangle-Earrings-on-Blush-Velvet-4.png",
@@ -322,8 +468,8 @@
    "id": 32985,
    "slug": "peacock-carved-studs",
    "name": "peacock carved studs",
-   "price": 19921,
-   "regular": 19921,
+   "price": 20241,
+   "regular": 20241,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-30-at-11.14.27.jpeg",
     "https://viswajewels.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-30-at-11.14.28.jpeg",
@@ -337,8 +483,8 @@
    "id": 32806,
    "slug": "sqaure-drop-earrings",
    "name": "sqaure drop earrings",
-   "price": 19921,
-   "regular": 19921,
+   "price": 20241,
+   "regular": 20241,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/11/Ruby-Pearl-Earrings-on-Emerald-Velvet.png",
     "https://viswajewels.com/wp-content/uploads/2026/11/Lavender-halo-earrings-on-emerald-velvet-11.png",
@@ -356,8 +502,8 @@
    "id": 32788,
    "slug": "polki-coral-earrings",
    "name": "SWAROVSKI CORAL EARRINGS",
-   "price": 112745,
-   "regular": 112745,
+   "price": 114556,
+   "regular": 114556,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/11/Twin-Gold-Coral-Chandelier-Earrings.png",
     "https://viswajewels.com/wp-content/uploads/2026/11/Coral-chandelier-earrings-on-emerald-velvet-3.png",
@@ -375,8 +521,8 @@
    "id": 32771,
    "slug": "nanpatti-necklace-with-mango-locket",
    "name": "NANPATTI NECKLACE WITH MANGO LOCKET 99GO46",
-   "price": 159357,
-   "regular": 159357,
+   "price": 161916,
+   "regular": 161916,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/11/9bdf5d75-be75-438c-b997-fb67451727ec.png",
     "https://viswajewels.com/wp-content/uploads/2026/11/bee45460-584f-4ca6-8735-85e49fce084a.png",
@@ -393,8 +539,8 @@
    "id": 32724,
    "slug": "rope-chain-thali",
    "name": "Rope chain thali 99BE20",
-   "price": 79681,
-   "regular": 79681,
+   "price": 80961,
+   "regular": 80961,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/11/CE977D42-5217-46D4-AD7B-54BF0F73CF02.png"
    ],
@@ -410,8 +556,8 @@
    "id": 32710,
    "slug": "layered-necklace",
    "name": "LAYERED NECKLACE 15UN42",
-   "price": 91631,
-   "regular": 91631,
+   "price": 93102,
+   "regular": 93102,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-20-at-01.42.42.jpeg",
     "https://viswajewels.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-20-at-01.42.43-1.jpeg",
@@ -425,8 +571,8 @@
    "id": 32682,
    "slug": "vanki-ruby-earrings",
    "name": "VANKI RUBY EARRINGS 15UN41",
-   "price": 19921,
-   "regular": 19921,
+   "price": 20241,
+   "regular": 20241,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/11/Emerald-and-Ruby-Pearl-Chandelier-Earrings.png",
     "https://viswajewels.com/wp-content/uploads/2026/11/Emerald-and-Ruby-Pearl-Chandelier-Earrings.png",
@@ -440,8 +586,8 @@
    "id": 32671,
    "slug": "ruby-emerald-necklace",
    "name": "CHANDHBALI NECKLACE 2.10GMS 99GO88",
-   "price": 27891,
-   "regular": 27891,
+   "price": 28341,
+   "regular": 28341,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/11/F4AB386C-F810-4BEE-BACF-5655DA972995.png",
     "https://viswajewels.com/wp-content/uploads/2026/11/C4E44B7C-0D6B-4F10-ADCA-E9E3ADAEB737.png",
@@ -449,8 +595,8 @@
    ],
    "categories": [
     305,
-    182,
-    309
+    309,
+    182
    ],
    "summary": "",
    "permalink": "https://viswajewels.com/product/ruby-emerald-necklace/"
@@ -459,8 +605,8 @@
    "id": 32609,
    "slug": "diamond-square-earrings-with-pearls",
    "name": "DIAMOND SQUARE EARRINGS WITH PEARLS 99BE28",
-   "price": 9961,
-   "regular": 9961,
+   "price": 10121,
+   "regular": 10121,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/11/Ruby-halo-drop-earrings-on-green-4.png",
     "https://viswajewels.com/wp-content/uploads/2026/11/Emerald-Halo-Pearl-Drop-Earrings-3.png",
@@ -478,8 +624,8 @@
    "id": 32593,
    "slug": "diamond-studs-02",
    "name": "DIAMOND STUDS 02",
-   "price": 19921,
-   "regular": 19921,
+   "price": 20241,
+   "regular": 20241,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/11/Emerald-Velvet-Gold-Wheel-Studs-3.png",
     "https://viswajewels.com/wp-content/uploads/2026/11/Emerald-satin-wheel-stud-earrings-1.png",
@@ -497,8 +643,8 @@
    "id": 32586,
    "slug": "kundan-square-jhumkas",
    "name": "Kundan square jhumkas",
-   "price": 91631,
-   "regular": 91631,
+   "price": 93102,
+   "regular": 93102,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/11/IMG_4023.png",
     "https://viswajewels.com/wp-content/uploads/2026/11/IMG_4025.png",
@@ -552,8 +698,8 @@
    "id": 32547,
    "slug": "suryachandra-small-size",
    "name": "Suryachandra small size",
-   "price": 38379,
-   "regular": 38379,
+   "price": 38995,
+   "regular": 38995,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/11/IMG_3992.png"
    ],
@@ -587,8 +733,8 @@
    "id": 32446,
    "slug": "kempu-surya-chandra",
    "name": "KEMPU SURYA CHANDRA",
-   "price": 26561,
-   "regular": 26561,
+   "price": 26986,
+   "regular": 26986,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/11/Luxury-Gold-Hairpins-on-Emerald-Velvet-1.png",
     "https://viswajewels.com/wp-content/uploads/2026/11/Luxury-Gold-Hairpins-on-Emerald-Velvet-1-1.png",
@@ -605,8 +751,8 @@
    "id": 32441,
    "slug": "retro-surya-chandra",
    "name": "RETRO SURYA CHANDRA",
-   "price": 58431,
-   "regular": 58431,
+   "price": 59369,
+   "regular": 59369,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/11/e5ecbbe9-db93-4ef7-9ff3-69366ad42148.png",
     "https://viswajewels.com/wp-content/uploads/2026/11/e5ecbbe9-db93-4ef7-9ff3-69366ad42148.png",
@@ -642,8 +788,8 @@
    "id": 32392,
    "slug": "elephant-hair-kada-unisex",
    "name": "ELEPHANT HAIR KADA (Unisex)",
-   "price": 66399,
-   "regular": 66399,
+   "price": 67465,
+   "regular": 67465,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/11/IMG_3451.png",
     "https://viswajewels.com/wp-content/uploads/2026/11/IMG_3451.png",
@@ -750,8 +896,8 @@
    "id": 32120,
    "slug": "thali-chain-button-with-jothi",
    "name": "THALI CHAIN (BUTTON WITH JOTHI)",
-   "price": 66399,
-   "regular": 66399,
+   "price": 67465,
+   "regular": 67465,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/10/pomelli_photoshoot_image_1_1_1024.png"
    ],
@@ -765,8 +911,8 @@
    "id": 32105,
    "slug": "surya-chandra-kempu-stone",
    "name": "Surya Chandra (kempu stone)",
-   "price": 39839,
-   "regular": 39839,
+   "price": 40479,
+   "regular": 40479,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/10/IMG_2728.png",
     "https://viswajewels.com/wp-content/uploads/2026/10/IMG_2729-1.png",
@@ -816,8 +962,8 @@
    "id": 32019,
    "slug": "pearl-jilebi-studs",
    "name": "PEARL JILEBI STUDS",
-   "price": 15936,
-   "regular": 15936,
+   "price": 16192,
+   "regular": 16192,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/10/IMG_2525.png",
     "https://viswajewels.com/wp-content/uploads/2026/10/IMG_2528.png",
@@ -834,8 +980,8 @@
    "id": 32002,
    "slug": "white-stone-earrings",
    "name": "White stone earrings",
-   "price": 8632,
-   "regular": 8632,
+   "price": 8770,
+   "regular": 8770,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/10/IMG_2512.jpeg",
     "https://viswajewels.com/wp-content/uploads/2026/10/IMG_2514.jpeg",
@@ -870,8 +1016,8 @@
    "id": 31845,
    "slug": "heart-carved-pendent",
    "name": "Heart Carved pendent",
-   "price": 19921,
-   "regular": 19921,
+   "price": 20241,
+   "regular": 20241,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/10/IMG_2459.png",
     "https://viswajewels.com/wp-content/uploads/2026/10/IMG_2461.png",
@@ -887,8 +1033,8 @@
    "id": 31747,
    "slug": "peacock-earrings",
    "name": "Peacock Earrings",
-   "price": 29221,
-   "regular": 29221,
+   "price": 29691,
+   "regular": 29691,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/10/IMG_2437.png",
     "https://viswajewels.com/wp-content/uploads/2026/10/IMG_2440.png",
@@ -940,8 +1086,8 @@
    "id": 31566,
    "slug": "multicolor-drop-earrings",
    "name": "Multicolor drop earrings",
-   "price": 17271,
-   "regular": 17271,
+   "price": 17541,
+   "regular": 17541,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/10/B64D7C20-445C-46F5-8154-151F273D3920.png",
     "https://viswajewels.com/wp-content/uploads/2026/10/WhatsApp-Image-2026-11-03-at-23.12.01.jpeg",
@@ -993,8 +1139,8 @@
    "id": 31503,
    "slug": "flower-studs",
    "name": "FLOWER STUDS",
-   "price": 8366,
-   "regular": 8366,
+   "price": 8501,
+   "regular": 8501,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/09/IMG_2095.png",
     "https://viswajewels.com/wp-content/uploads/2026/09/IMG_2096.png",
@@ -1010,8 +1156,8 @@
    "id": 31443,
    "slug": "emerald-buttalu",
    "name": "Emerald buttalu",
-   "price": 29216,
-   "regular": 29216,
+   "price": 29685,
+   "regular": 29685,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/09/IMG_1828.jpeg"
    ],
@@ -1060,8 +1206,8 @@
    "id": 31395,
    "slug": "pearl-tube-necklace-set",
    "name": "Pearl Tube necklace set",
-   "price": 115534,
-   "regular": 115534,
+   "price": 117389,
+   "regular": 117389,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/09/IMG_1677.png",
     "https://viswajewels.com/wp-content/uploads/2026/09/IMG_1680.png",
@@ -1077,8 +1223,8 @@
    "id": 31390,
    "slug": "garuda-nakshi-pendent",
    "name": "GARUDA NAKSHI PENDENT",
-   "price": 104379,
-   "regular": 104379,
+   "price": 106055,
+   "regular": 106055,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/09/IMG_1547.png",
     "https://viswajewels.com/wp-content/uploads/2026/09/IMG_1548.png",
@@ -1113,8 +1259,8 @@
    "id": 31373,
    "slug": "yellow-square-earrings",
    "name": "YELLOW SQUARE EARRINGS",
-   "price": 9296,
-   "regular": 9296,
+   "price": 9445,
+   "regular": 9445,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/09/IMG_1488.png",
     "https://viswajewels.com/wp-content/uploads/2026/09/IMG_1490.png",
@@ -1131,8 +1277,8 @@
    "id": 31357,
    "slug": "oval-earrings-with-bunches",
    "name": "Oval earrings with bunches",
-   "price": 8632,
-   "regular": 8632,
+   "price": 8771,
+   "regular": 8771,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/09/IMG_1340.png"
    ],
@@ -1147,8 +1293,8 @@
    "id": 31337,
    "slug": "surya-chandra-01",
    "name": "SURYA CHANDRA 01",
-   "price": 62415,
-   "regular": 62415,
+   "price": 63417,
+   "regular": 63417,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/08/IMG_1230.png",
     "https://viswajewels.com/wp-content/uploads/2026/08/IMG_1229.png",
@@ -1184,8 +1330,8 @@
    "id": 31195,
    "slug": "kasula-peru",
    "name": "Kasula peru",
-   "price": 292155,
-   "regular": 292155,
+   "price": 296846,
+   "regular": 296846,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/08/IMG_0889.png",
     "https://viswajewels.com/wp-content/uploads/2026/08/IMG_0889.png",
@@ -1213,8 +1359,8 @@
    "id": 31166,
    "slug": "1-2-grams-black-beads",
    "name": "3 stone Black beads",
-   "price": 17264,
-   "regular": 17264,
+   "price": 17541,
+   "regular": 17541,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/08/IMG_0760.png",
     "https://viswajewels.com/wp-content/uploads/2026/08/IMG_0761.png",
@@ -1264,8 +1410,8 @@
    "id": 31090,
    "slug": "double-stone-earrings",
    "name": "Double stone Earrings",
-   "price": 8897,
-   "regular": 8897,
+   "price": 9041,
+   "regular": 9041,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/08/IMG_0577.jpeg",
     "https://viswajewels.com/wp-content/uploads/2026/08/IMG_0577.jpeg",
@@ -1282,8 +1428,8 @@
    "id": 31085,
    "slug": "chain-dailyware",
    "name": "CHAIN DAILYWARE",
-   "price": 19921,
-   "regular": 19921,
+   "price": 20241,
+   "regular": 20241,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/08/pomelli_photoshoot_image_1_1_0806-4.jpg",
     "https://viswajewels.com/wp-content/uploads/2026/08/pomelli_photoshoot_image_1_1_0806-6.jpg",
@@ -1316,8 +1462,8 @@
    "id": 31071,
    "slug": "kamalam-studs",
    "name": "Kamalam studs",
-   "price": 37183,
-   "regular": 37183,
+   "price": 37781,
+   "regular": 37781,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/08/IMG_0550.jpeg",
     "https://viswajewels.com/wp-content/uploads/2026/08/IMG_0552.jpeg",
@@ -1333,8 +1479,8 @@
    "id": 31056,
    "slug": "mens-bracelet",
    "name": "Men’s bracelet",
-   "price": 53119,
-   "regular": 53119,
+   "price": 53972,
+   "regular": 53972,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/08/IMG_0516.jpeg",
     "https://viswajewels.com/wp-content/uploads/2026/08/IMG_0517.jpeg",
@@ -1350,8 +1496,8 @@
    "id": 31044,
    "slug": "lakshmi-rupu-pendent",
    "name": "Lakshmi Rupu pendent",
-   "price": 23904,
-   "regular": 23904,
+   "price": 24287,
+   "regular": 24287,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/08/IMG_0476.jpeg",
     "https://viswajewels.com/wp-content/uploads/2026/08/IMG_0480.png",
@@ -1382,8 +1528,8 @@
    "id": 31024,
    "slug": "infinity-rakhi",
    "name": "INFINITY RAKHI",
-   "price": 5312,
-   "regular": 5312,
+   "price": 5397,
+   "regular": 5397,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/08/WhatsApp-Image-2026-08-01-at-11.38.58-PM-2.jpeg",
     "https://viswajewels.com/wp-content/uploads/2026/08/WhatsApp-Image-2026-08-01-at-11.38.59-PM.jpeg",
@@ -1435,8 +1581,8 @@
    "id": 30949,
    "slug": "1-7-gram-bracelet",
    "name": "1.7 Gram Bracelet",
-   "price": 22576,
-   "regular": 22576,
+   "price": 22938,
+   "regular": 22938,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/07/IMG_0011.jpeg",
     "https://viswajewels.com/wp-content/uploads/2026/07/IMG_0015.jpeg",
@@ -1452,8 +1598,8 @@
    "id": 30910,
    "slug": "ruby-heart-emerald-drop-earrings",
    "name": "RUBY HEART EMERALD DROP EARRINGS",
-   "price": 6641,
-   "regular": 6641,
+   "price": 6747,
+   "regular": 6747,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/07/IMG_9807.jpeg",
     "https://viswajewels.com/wp-content/uploads/2026/07/IMG_9807.jpeg",
@@ -1470,8 +1616,8 @@
    "id": 30803,
    "slug": "emerald-chain",
    "name": "EMERALD CHAIN",
-   "price": 23904,
-   "regular": 23904,
+   "price": 24287,
+   "regular": 24287,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/06/pomelli_photoshoot_image_1_1_0616.jpg",
     "https://viswajewels.com/wp-content/uploads/2026/06/pomelli_photoshoot_image_1_1_0616-3.jpg",
@@ -1505,8 +1651,8 @@
    "id": 30517,
    "slug": "diamond-square-earrings",
    "name": "DIAMOND SQUARE EARRINGS",
-   "price": 18592,
-   "regular": 18592,
+   "price": 18891,
+   "regular": 18891,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/06/pomelli_photoshoot_image_1_1_0605-1.jpg",
     "https://viswajewels.com/wp-content/uploads/2026/06/pomelli_photoshoot_image_1_1_0605-2.jpg",
@@ -1523,8 +1669,8 @@
    "id": 30516,
    "slug": "pearl-bunch-earrings",
    "name": "PEARL BUNCH EARRINGS",
-   "price": 39839,
-   "regular": 39839,
+   "price": 40479,
+   "regular": 40479,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/06/IMG_8304.jpeg",
     "https://viswajewels.com/wp-content/uploads/2026/06/IMG_8303.jpeg",
@@ -1541,8 +1687,8 @@
    "id": 30439,
    "slug": "coral-pumpkin-pendent",
    "name": "CORAL PUMPKIN PENDENT",
-   "price": 7304,
-   "regular": 7304,
+   "price": 7421,
+   "regular": 7421,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/06/pomelli_photoshoot_image_1_1_0603-10.jpg",
     "https://viswajewels.com/wp-content/uploads/2026/06/pomelli_photoshoot_image_1_1_0603-10.jpg",
@@ -1566,8 +1712,8 @@
     "https://viswajewels.com/wp-content/uploads/2026/06/IMG_8289.jpeg"
    ],
    "categories": [
-    178,
-    174
+    174,
+    178
    ],
    "summary": "",
    "permalink": "https://viswajewels.com/product/mango-studs/"
@@ -1576,8 +1722,8 @@
    "id": 30323,
    "slug": "nakshii-necklace",
    "name": "Nakshii necklace",
-   "price": 91631,
-   "regular": 91631,
+   "price": 93102,
+   "regular": 93102,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/05/IMG_8153.jpeg",
     "https://viswajewels.com/wp-content/uploads/2026/05/IMG_8153.jpeg",
@@ -1610,8 +1756,8 @@
    "id": 30246,
    "slug": "vanki-earrings",
    "name": "0.850 VANKI EARRINGS",
-   "price": 11288,
-   "regular": 11288,
+   "price": 11469,
+   "regular": 11469,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/05/IMG_7688.jpeg"
    ],
@@ -1644,8 +1790,8 @@
    "id": 30196,
    "slug": "chocker-pendent",
    "name": "CHOCKER PENDENT",
-   "price": 28414,
-   "regular": 28414,
+   "price": 28841,
+   "regular": 28841,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/05/pomelli_photoshoot_image_1_1_0514-3.jpg",
     "https://viswajewels.com/wp-content/uploads/2026/05/pomelli_photoshoot_image_1_1_0514-3.jpg",
@@ -1662,8 +1808,8 @@
    "id": 30174,
    "slug": "pearlcoral-and-goldsheet-mala",
    "name": "PEARL,CORAL AND GOLDSHEET MALA",
-   "price": 92959,
-   "regular": 92959,
+   "price": 94451,
+   "regular": 94451,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/05/pomelli_photoshoot_image_1_1_0509-26.jpg",
     "https://viswajewels.com/wp-content/uploads/2026/05/pomelli_photoshoot_image_1_1_0509-24.jpg",
@@ -1679,8 +1825,8 @@
    "id": 30168,
    "slug": "tanzanites-blackbeads",
    "name": "TANZANITES BLACKBEADS",
-   "price": 37915,
-   "regular": 37915,
+   "price": 38491,
+   "regular": 38491,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/05/pomelli_photoshoot_image_1_1_0509-18-1.jpg",
     "https://viswajewels.com/wp-content/uploads/2026/05/pomelli_photoshoot_image_1_1_0509-18-1.jpg",
@@ -1697,8 +1843,8 @@
    "id": 30162,
    "slug": "peral-and-coral-mala",
    "name": "PERAL AND CORAL MALA",
-   "price": 42929,
-   "regular": 42929,
+   "price": 43569,
+   "regular": 43569,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/05/pomelli_photoshoot_image_1_1_0509-12.jpg",
     "https://viswajewels.com/wp-content/uploads/2026/05/pomelli_photoshoot_image_1_1_0509-12.jpg"
@@ -1784,8 +1930,8 @@
    "id": 30113,
    "slug": "flower-hair-pins",
    "name": "FLOWER HAIR PINS",
-   "price": 86319,
-   "regular": 86319,
+   "price": 87705,
+   "regular": 87705,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/05/pomelli_photoshoot_image_1_1_0508-19.jpg",
     "https://viswajewels.com/wp-content/uploads/2026/05/pomelli_photoshoot_image_1_1_0508-19.jpg",
@@ -1838,8 +1984,8 @@
    "id": 30099,
    "slug": "30099",
    "name": "BUTTALU 0.1",
-   "price": 68459,
-   "regular": 68459,
+   "price": 69525,
+   "regular": 69525,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/05/pomelli_photoshoot_image_1_1_0412-9.jpg",
     "https://viswajewels.com/wp-content/uploads/2026/05/pomelli_photoshoot_image_1_1_0412-13.jpg",
@@ -1857,8 +2003,8 @@
    "id": 30093,
    "slug": "lakshmi-buttalu",
    "name": "LAKSHMI BUTTALU",
-   "price": 26113,
-   "regular": 26113,
+   "price": 26507,
+   "regular": 26507,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/05/pomelli_photoshoot_image_1_1_0508-6.jpg",
     "https://viswajewels.com/wp-content/uploads/2026/05/pomelli_photoshoot_image_1_1_0508-8.jpg",
@@ -1875,8 +2021,8 @@
    "id": 30088,
    "slug": "kundan-necklace",
    "name": "KUNDAN NECKLACE",
-   "price": 244186,
-   "regular": 244186,
+   "price": 248024,
+   "regular": 248024,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/05/pomelli_photoshoot_image_1_1_0508-3.jpg",
     "https://viswajewels.com/wp-content/uploads/2026/05/pomelli_photoshoot_image_1_1_0508-4.jpg",
@@ -1926,8 +2072,8 @@
    "id": 29989,
    "slug": "surya-chandra-black-beads",
    "name": "Surya chandra Black beads",
-   "price": 23904,
-   "regular": 23904,
+   "price": 24287,
+   "regular": 24287,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/04/pomelli_photoshoot-3-25.jpg",
     "https://viswajewels.com/wp-content/uploads/2026/04/pomelli_photoshoot-1-25.jpg",
@@ -1944,8 +2090,8 @@
    "id": 29981,
    "slug": "rudraksha-mala",
    "name": "Rudraksha Mala",
-   "price": 46479,
-   "regular": 46479,
+   "price": 47226,
+   "regular": 47226,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/04/pomelli_photoshoot-2-24.jpg",
     "https://viswajewels.com/wp-content/uploads/2026/04/pomelli_photoshoot_image_1_1_0423.jpg"
@@ -1960,8 +2106,8 @@
    "id": 29970,
    "slug": "namam-pendent",
    "name": "Namam pendent",
-   "price": 37183,
-   "regular": 37183,
+   "price": 37781,
+   "regular": 37781,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/04/file_0000000077207206885408731316b082.png",
     "https://viswajewels.com/wp-content/uploads/2026/04/pomelli_photoshoot-4-18.jpg",
@@ -1977,8 +2123,8 @@
    "id": 29959,
    "slug": "butterfly-earrings",
    "name": "Butterfly Earrings",
-   "price": 13281,
-   "regular": 13281,
+   "price": 13493,
+   "regular": 13493,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/04/pomelli_photoshoot-1-18.jpg",
     "https://viswajewels.com/wp-content/uploads/2026/04/pomelli_photoshoot-3-17.jpg"
@@ -1994,8 +2140,8 @@
    "id": 29945,
    "slug": "gold-pattern-earrings",
    "name": "Gold pattern earrings",
-   "price": 11288,
-   "regular": 11288,
+   "price": 11469,
+   "regular": 11469,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/04/pomelli_photoshoot_image_1_1_0418-1.jpg",
     "https://viswajewels.com/wp-content/uploads/2026/04/pomelli_photoshoot_image_1_1_0418-2-1.jpg",
@@ -2084,8 +2230,8 @@
    "id": 29813,
    "slug": "diamond-circle-studs",
    "name": "Diamond circle studs",
-   "price": 9163,
-   "regular": 9163,
+   "price": 9311,
+   "regular": 9311,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/04/pomelli_photoshoot-2-4.jpg",
     "https://viswajewels.com/wp-content/uploads/2026/04/pomelli_photoshoot-4-4.jpg",
@@ -2103,8 +2249,8 @@
    "id": 29807,
    "slug": "southsea-pearl-diamond-finish-studs",
    "name": "Southsea pearl Diamond finish studs",
-   "price": 42414,
-   "regular": 42414,
+   "price": 43054,
+   "regular": 43054,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/04/pomelli_photoshoot-3-6.jpg",
     "https://viswajewels.com/wp-content/uploads/2026/04/pomelli_photoshoot-4-6.jpg",
@@ -2122,8 +2268,8 @@
    "id": 29801,
    "slug": "coral-detachables",
    "name": "Coral detachables",
-   "price": 4648,
-   "regular": 4648,
+   "price": 4723,
+   "regular": 4723,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/04/pomelli_photoshoot-4-5.jpg",
     "https://viswajewels.com/wp-content/uploads/2026/04/pomelli_photoshoot-4-5.jpg",
@@ -2139,8 +2285,8 @@
    "id": 29795,
    "slug": "emerald-swarovski-hangings",
    "name": "Emerald Swarovski Hangings",
-   "price": 6641,
-   "regular": 6641,
+   "price": 6747,
+   "regular": 6747,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/04/pomelli_photoshoot-3-7.jpg",
     "https://viswajewels.com/wp-content/uploads/2026/04/pomelli_photoshoot-4-7.jpg",
@@ -2158,8 +2304,8 @@
    "id": 29788,
    "slug": "pearl-swarovski-stone-hangings",
    "name": "Pearl Swarovski stone hangings",
-   "price": 7304,
-   "regular": 7304,
+   "price": 7421,
+   "regular": 7421,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/04/pomelli_photoshoot-3-8.jpg",
     "https://viswajewels.com/wp-content/uploads/2026/04/pomelli_photoshoot-3-8-1.jpg",
@@ -2177,8 +2323,8 @@
    "id": 29781,
    "slug": "coral-pearl-hangings",
    "name": "Coral pearl Hangings",
-   "price": 4648,
-   "regular": 4648,
+   "price": 4723,
+   "regular": 4723,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/04/pomelli_photoshoot-2-9.jpg",
     "https://viswajewels.com/wp-content/uploads/2026/04/pomelli_photoshoot-4-9.jpg",
@@ -2213,8 +2359,8 @@
    "id": 29734,
    "slug": "emerald-earrings",
    "name": "EMERALD EARRINGS",
-   "price": 33199,
-   "regular": 33199,
+   "price": 33733,
+   "regular": 33733,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/04/WhatsApp-Image-2026-04-12-at-12.55.12-AM.jpeg",
     "https://viswajewels.com/wp-content/uploads/2026/04/WhatsApp-Image-2026-04-12-at-12.55.13-AM-1.jpeg",
@@ -2231,8 +2377,8 @@
    "id": 29722,
    "slug": "ruby-emerald-earrings",
    "name": "RUBY EMERALD EARRINGS",
-   "price": 37183,
-   "regular": 37183,
+   "price": 37781,
+   "regular": 37781,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/04/WhatsApp-Image-2026-04-12-at-12.21.29-AM.jpeg",
     "https://viswajewels.com/wp-content/uploads/2026/04/WhatsApp-Image-2026-04-12-at-12.21.30-AM.jpeg",
@@ -2249,8 +2395,8 @@
    "id": 29714,
    "slug": "ruby-earrings",
    "name": "RUBY EARRINGS",
-   "price": 19921,
-   "regular": 19921,
+   "price": 20241,
+   "regular": 20241,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/04/pomelli_photoshoot_image_1_1_0411-20.jpg",
     "https://viswajewels.com/wp-content/uploads/2026/04/pomelli_photoshoot_image_1_1_0411-18.jpg",
@@ -2267,8 +2413,8 @@
    "id": 29707,
    "slug": "kasu-necklace-2",
    "name": "KASU NECKLACE 1",
-   "price": 225756,
-   "regular": 225756,
+   "price": 229381,
+   "regular": 229381,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/04/pomelli_photoshoot_image_1_1_0411-51.jpg",
     "https://viswajewels.com/wp-content/uploads/2026/04/pomelli_photoshoot_image_1_1_0411-51-1.jpg",
@@ -2284,8 +2430,8 @@
    "id": 29697,
    "slug": "blossom-earrings",
    "name": "Blossom earrings",
-   "price": 13281,
-   "regular": 13281,
+   "price": 13493,
+   "regular": 13493,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/04/pomelli_photoshoot-4-2.jpg",
     "https://viswajewels.com/wp-content/uploads/2026/04/pomelli_photoshoot-4-2.jpg",
@@ -2302,8 +2448,8 @@
    "id": 29687,
    "slug": "kasu-necklace",
    "name": "KASU NECKLACE 02",
-   "price": 380074,
-   "regular": 380074,
+   "price": 386044,
+   "regular": 386044,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/04/pomelli_photoshoot_image_1_1_0411-55.jpg",
     "https://viswajewels.com/wp-content/uploads/2026/04/pomelli_photoshoot_image_1_1_0411-56.jpg",
@@ -2320,8 +2466,8 @@
    "id": 29678,
    "slug": "party-wear-earrings",
    "name": "PARTY WEAR EARRINGS",
-   "price": 29216,
-   "regular": 29216,
+   "price": 29685,
+   "regular": 29685,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/04/WhatsApp-Image-2026-04-11-at-4.07.59-PM-2.jpeg",
     "https://viswajewels.com/wp-content/uploads/2026/04/WhatsApp-Image-2026-04-11-at-4.08.00-PM-1.jpeg",
@@ -2335,11 +2481,28 @@
    "permalink": "https://viswajewels.com/product/party-wear-earrings/"
   },
   {
+   "id": 29554,
+   "slug": "blackbeads-with-smallpearl",
+   "name": "Blackbeads with smallpearl",
+   "price": 13493,
+   "regular": 13493,
+   "images": [
+    "https://viswajewels.com/wp-content/uploads/2026/04/pomelli_photoshoot_image_1_1_0411-30.jpg",
+    "https://viswajewels.com/wp-content/uploads/2026/04/pomelli_photoshoot_image_1_1_0411-27.jpg",
+    "https://viswajewels.com/wp-content/uploads/2026/04/pomelli_photoshoot_image_1_1_0411-30-1.jpg"
+   ],
+   "categories": [
+    235
+   ],
+   "summary": "",
+   "permalink": "https://viswajewels.com/product/blackbeads-with-smallpearl/"
+  },
+  {
    "id": 29549,
    "slug": "blackbeads-with-south-sea-pearls",
    "name": "Blackbeads with south sea pearls",
-   "price": 15936,
-   "regular": 15936,
+   "price": 16192,
+   "regular": 16192,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/04/pomelli_photoshoot_image_1_1_0411-24.jpg",
     "https://viswajewels.com/wp-content/uploads/2026/04/pomelli_photoshoot_image_1_1_0411-25.jpg",
@@ -2355,8 +2518,8 @@
    "id": 29543,
    "slug": "black-beads-with-chain",
    "name": "Black Beads with chain",
-   "price": 13281,
-   "regular": 13281,
+   "price": 13493,
+   "regular": 13493,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/04/pomelli_photoshoot_image_1_1_0411-16.jpg",
     "https://viswajewels.com/wp-content/uploads/2026/04/pomelli_photoshoot_image_1_1_0411-11-1.jpg",
@@ -2373,8 +2536,8 @@
    "id": 29536,
    "slug": "blackbeads",
    "name": "BLACKBEADS",
-   "price": 19921,
-   "regular": 19921,
+   "price": 20241,
+   "regular": 20241,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/04/pomelli_photoshoot_image_1_1_0411-21.jpg",
     "https://viswajewels.com/wp-content/uploads/2026/04/pomelli_photoshoot_image_1_1_0411-21-1.jpg",
@@ -2390,8 +2553,8 @@
    "id": 29532,
    "slug": "nakash-kundan-necklace",
    "name": "NAKASH KUNDAN NECKLACE",
-   "price": 286196,
-   "regular": 286196,
+   "price": 290461,
+   "regular": 290461,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/04/pomelli_photoshoot-4-1.jpg",
     "https://viswajewels.com/wp-content/uploads/2026/04/pomelli_photoshoot-2-1.jpg",
@@ -2408,8 +2571,8 @@
    "id": 29522,
    "slug": "nakash-mango-haram",
    "name": "NAKASH MANGO HARAM",
-   "price": 517912,
-   "regular": 517912,
+   "price": 526227,
+   "regular": 526227,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/04/pomelli_photoshoot-1-1.jpg",
     "https://viswajewels.com/wp-content/uploads/2026/04/NAKASH.jpg",
@@ -2425,8 +2588,8 @@
    "id": 29516,
    "slug": "peacock-3butta-swarovski-jumkhi",
    "name": "PEACOCK 3BUTTA SWAROVSKI JUMKHI 99BR64",
-   "price": 152258,
-   "regular": 152258,
+   "price": 154603,
+   "regular": 154603,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/04/pomelli_photoshoot-2.jpg",
     "https://viswajewels.com/wp-content/uploads/2026/04/pomelli_photoshoot-1.jpg",
@@ -2443,8 +2606,8 @@
    "id": 29510,
    "slug": "swarovski-mango-necklace",
    "name": "SWAROVSKI MANGO NECKLACE",
-   "price": 531004,
-   "regular": 531004,
+   "price": 539298,
+   "regular": 539298,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/04/pomelli_photoshoot_image_1_1_0411-7.jpg",
     "https://viswajewels.com/wp-content/uploads/2026/04/pomelli_photoshoot_image_1_1_0411-7-1.jpg",
@@ -2461,8 +2624,8 @@
    "id": 29492,
    "slug": "surya-chandhra",
    "name": "SURYA CHANDHRA",
-   "price": 40571,
-   "regular": 40571,
+   "price": 41191,
+   "regular": 41191,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/04/pomelli_photoshoot_image_1_1_0410-2.jpg",
     "https://viswajewels.com/wp-content/uploads/2026/04/pomelli_photoshoot_image_1_1_0411-13.jpg",
@@ -2478,17 +2641,18 @@
   {
    "id": 29491,
    "slug": "100-milligrams-pearl-detachables",
-   "name": "100 milligrams pearl Detachables",
-   "price": 2043,
-   "regular": 2043,
+   "name": "PEARL DETACHABLES",
+   "price": 2161,
+   "regular": 2161,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/04/pomelli_photoshoot_image_1_1_0411-10.jpg",
-    "https://viswajewels.com/wp-content/uploads/2026/04/pomelli_photoshoot_image_1_1_0411-9.jpg",
-    "https://viswajewels.com/wp-content/uploads/2026/04/pomelli_photoshoot_image_1_1_0411-12.jpg"
+    "https://viswajewels.com/wp-content/uploads/2026/04/Emerald-beads-with-gold-fittings-4.png",
+    "https://viswajewels.com/wp-content/uploads/2026/04/Polished-emerald-beads-with-gold-fittings-3.png"
    ],
    "categories": [
-    173,
-    178
+    347,
+    306,
+    305
    ],
    "summary": "",
    "permalink": "https://viswajewels.com/product/100-milligrams-pearl-detachables/"
@@ -2497,8 +2661,8 @@
    "id": 10784,
    "slug": "black-beads",
    "name": "BLACK BEADS",
-   "price": 33201,
-   "regular": 33201,
+   "price": 33741,
+   "regular": 33741,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/04/pomelli-image-39.jpg"
    ],
@@ -2514,8 +2678,8 @@
    "id": 10770,
    "slug": "1-5-gram-jalars",
    "name": "1.5 Gram jalars",
-   "price": 19921,
-   "regular": 19921,
+   "price": 20241,
+   "regular": 20241,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/04/1773909397961.png"
    ],
@@ -2530,8 +2694,8 @@
    "id": 10767,
    "slug": "ruby-pearl-bunch-earrings",
    "name": "Ruby pearl bunch earrings",
-   "price": 14608,
-   "regular": 14608,
+   "price": 14842,
+   "regular": 14842,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/04/pomelli_photoshoot_image_1_1_0616-5.jpg",
     "https://viswajewels.com/wp-content/uploads/2026/04/pomelli_photoshoot_image_1_1_0411-2-1-1.jpg",
@@ -2548,8 +2712,8 @@
    "id": 10760,
    "slug": "square-earrings-vj_y5",
    "name": "SQUARE EARRINGS VJ_Y5",
-   "price": 9301,
-   "regular": 9301,
+   "price": 9451,
+   "regular": 9451,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/04/WhatsApp-Image-2026-03-14-at-11.20.33-PM.jpeg"
    ],
@@ -2564,8 +2728,8 @@
    "id": 10746,
    "slug": "bunch-hangings",
    "name": "BUNCH HANGINGS",
-   "price": 31691,
-   "regular": 31691,
+   "price": 32121,
+   "regular": 32121,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/04/pomelli_photoshoot-2-14-1.jpg",
     "https://viswajewels.com/wp-content/uploads/2026/04/pomelli_photoshoot-1-15.jpg",
@@ -2603,8 +2767,8 @@
    "id": 10733,
    "slug": "flower-pins",
    "name": "Flower pins",
-   "price": 53119,
-   "regular": 53119,
+   "price": 53972,
+   "regular": 53972,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/04/pomelli_photoshoot_image_1_1_0411-58.jpg",
     "https://viswajewels.com/wp-content/uploads/2026/04/pomelli_photoshoot_image_1_1_0411-58-1.jpg",
@@ -2622,8 +2786,8 @@
    "id": 10707,
    "slug": "anushka-nose-pin",
    "name": "Anushka nose pin",
-   "price": 25232,
-   "regular": 25232,
+   "price": 25637,
+   "regular": 25637,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/04/6034dfc51be5a11af983fc951571a8a7.jpg"
    ],
@@ -2639,8 +2803,8 @@
    "id": 10705,
    "slug": "swarovski-gold-studs",
    "name": "Antique studs",
-   "price": 39839,
-   "regular": 39839,
+   "price": 40479,
+   "regular": 40479,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/04/pomelli_photoshoot_image_1_1_0411-39.jpg",
     "https://viswajewels.com/wp-content/uploads/2026/04/pomelli_photoshoot_image_1_1_0411-39.jpg",
@@ -2657,8 +2821,8 @@
    "id": 10702,
    "slug": "heart-swarovski",
    "name": "Heart Swarovski",
-   "price": 9961,
-   "regular": 9961,
+   "price": 10121,
+   "regular": 10121,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/04/pomelli_photoshoot_image_1_1_0411-1-1.jpg",
     "https://viswajewels.com/wp-content/uploads/2026/04/pomelli_photoshoot_image_1_1_0411-1-1.jpg",
@@ -2675,8 +2839,8 @@
    "id": 10689,
    "slug": "surya-chandra-chain",
    "name": "surya chandra chain",
-   "price": 73039,
-   "regular": 73039,
+   "price": 74212,
+   "regular": 74212,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/04/pomelli_photoshoot_image_1_1_0411-74.jpg",
     "https://viswajewels.com/wp-content/uploads/2026/04/pomelli_photoshoot_image_1_1_0411-76.jpg",
@@ -2762,8 +2926,8 @@
    "id": 10496,
    "slug": "diamond-kempu-pearl",
    "name": "oval STONE pearl earrings",
-   "price": 8641,
-   "regular": 8641,
+   "price": 8771,
+   "regular": 8771,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/04/pomelli_photoshoot-5.jpg",
     "https://viswajewels.com/wp-content/uploads/2026/04/pomelli_photoshoot-3-1.jpg",
@@ -2816,8 +2980,8 @@
    "id": 10460,
    "slug": "coral-black-beads",
    "name": "Coral black beads",
-   "price": 19921,
-   "regular": 19921,
+   "price": 20241,
+   "regular": 20241,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/04/pomelli_photoshoot_image_1_1_0411-68.jpg",
     "https://viswajewels.com/wp-content/uploads/2026/04/pomelli_photoshoot_image_1_1_0411-68.jpg",
@@ -2833,8 +2997,8 @@
    "id": 10450,
    "slug": "navaratna-studs",
    "name": "Navaratna Studs",
-   "price": 33199,
-   "regular": 33199,
+   "price": 33733,
+   "regular": 33733,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/04/pomelli_photoshoot_image_1_1_0411-84.jpg",
     "https://viswajewels.com/wp-content/uploads/2026/04/pomelli_photoshoot_image_1_1_0411-84-1.jpg",
@@ -2868,8 +3032,8 @@
    "id": 10387,
    "slug": "hair-clips-2",
    "name": "Hair clips 99GO54",
-   "price": 75695,
-   "regular": 75695,
+   "price": 76911,
+   "regular": 76911,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/04/pomelli_photoshoot_image_1_1_0411-80.jpg",
     "https://viswajewels.com/wp-content/uploads/2026/04/pomelli_photoshoot_image_1_1_0411-80.jpg",
@@ -2901,8 +3065,8 @@
    "id": 10170,
    "slug": "customisation-piece-2",
    "name": "Kundan drop earrings",
-   "price": 29216,
-   "regular": 29216,
+   "price": 29685,
+   "regular": 29685,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/04/pomelli_photoshoot_image_1_1_0411-69.jpg",
     "https://viswajewels.com/wp-content/uploads/2026/04/pomelli_photoshoot_image_1_1_0411-71.jpg",
@@ -2919,8 +3083,8 @@
    "id": 10050,
    "slug": "black-beads-with-pendent-2",
    "name": "black beads with pendent",
-   "price": 159357,
-   "regular": 159357,
+   "price": 161916,
+   "regular": 161916,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/04/pomelli_photoshoot_image_1_1_0412-4.jpg",
     "https://viswajewels.com/wp-content/uploads/2026/04/pomelli_photoshoot_image_1_1_0412-4.jpg"
@@ -2935,8 +3099,8 @@
    "id": 10002,
    "slug": "earrings-3-2",
    "name": "Earrings",
-   "price": 15936,
-   "regular": 15936,
+   "price": 16192,
+   "regular": 16192,
    "images": [
     "https://viswajewels.com/wp-content/uploads/2026/04/pomelli_photoshoot_image_1_1_0411-86.jpg",
     "https://viswajewels.com/wp-content/uploads/2026/04/pomelli_photoshoot_image_1_1_0411-88.jpg",
