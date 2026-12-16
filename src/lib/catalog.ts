@@ -259,7 +259,7 @@ function fromStore(w: StoreProduct): Product {
   const known = RAW_BY_ID.get(w.id);
   if (known) {
     // the catalogue's photos and copy, the store's current price and address
-    return { ...known, slug: w.slug, price: w.price, compareAt, storeCategories: w.categories };
+    return { ...known, slug: w.slug, price: w.price, compareAt, storeCategories: w.categories, ...(w.sizes?.length ? { sizes: w.sizes } : {}) };
   }
   const text = `${w.name} ${cats.join(" ")}`;
   const group = GROUP_RULES.find(([re]) => re.test(text))?.[1] ?? "signature";
@@ -277,7 +277,7 @@ function fromStore(w: StoreProduct): Product {
     mens: cats.some((c) => /\bmen/i.test(c)),
     images: w.images.length ? w.images : [FALLBACK_IMAGE],
     craft: w.summary || CRAFT[group],
-    sizes: ["One size"],
+    sizes: w.sizes?.length ? w.sizes : ["One size"],
     weight: 0,
     storeCategories: w.categories,
   };
