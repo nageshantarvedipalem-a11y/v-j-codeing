@@ -41,7 +41,7 @@ export function CartView() {
             line.qty
           } — ${inr(product.price * line.qty)}`,
       )
-      .join("\n")}\n\nTotal: ${inr(total)}${note ? `\n\nNote: ${note}` : ""}\n\nName: ${name.trim()}\nMobile: ${phone10}\n✅ I have read and accept the Terms & Conditions (24K Gold Sheet Jewellery, version ${TERMS_VERSION}).`,
+      .join("\n")}\n\nTotal: ${inr(total)}${note ? `\n\nNote: ${note}` : ""}\n\nName: ${name.trim()}\nMobile: ${phone10}\n\nTerms: I have read and accept the Terms & Conditions (24K Gold Sheet Jewellery, version ${TERMS_VERSION}).`,
   );
 
   function recordAcceptance() {
