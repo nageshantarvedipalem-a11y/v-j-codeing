@@ -1,45 +1,27 @@
+import { TERMS_CLOSING, TERMS_META, TERMS_SECTIONS, TERMS_WELCOME } from "./terms";
+
 export type Policy = {
   slug: string;
   title: string;
   intro: string;
   sections: { h: string; p: string[] }[];
+  eyebrow?: string;
+  meta?: { k: string; v: string }[];
+  welcome?: string[];
+  closing?: string[];
 };
 
 export const POLICY_PAGES: Policy[] = [
   {
     slug: "terms-conditions",
     title: "Terms & Conditions",
+    eyebrow: "Terms & Conditions of Sale · 24K Gold Sheet Jewellery",
     intro:
-      "These terms cover anything you buy from Viswa Designers, in the store or through this website.",
-    sections: [
-      {
-        h: "What we sell",
-        p: [
-          "Our goldsheet range is 24K gold sheet bonded over a high-quality copper base. It is not solid gold and is not sold as solid gold. Our 916 hallmark range is hallmarked 22K gold and is billed separately at the gold rate of the day.",
-          "Prices shown on this website are indicative. The final amount is confirmed with you before any payment, because making charges and the gold rate change.",
-        ],
-      },
-      {
-        h: "Orders",
-        p: [
-          "Adding a piece to the bag does not reserve it. An order exists once we have confirmed it with you directly and taken payment.",
-          "We may decline or cancel an order if a piece is no longer available, if a price was listed in error, or if we cannot verify the delivery details.",
-        ],
-      },
-      {
-        h: "Customisation",
-        p: [
-          "Custom and redesigned pieces are made to your specification. Once work has begun they cannot be cancelled or returned, except where the piece is faulty.",
-          "Where you give us old jewellery to redesign, we will weigh and record it with you present before any work starts.",
-        ],
-      },
-      {
-        h: "Care",
-        p: [
-          "Keep goldsheet jewellery away from perfume, water and chemicals, and store each piece in its own pouch. Worn and cared for normally, the finish holds for years; it is not a lifetime guarantee against wear.",
-        ],
-      },
-    ],
+      "Exclusive policy for 24K Gold Sheet Jewellery from Viswa Designers — Your Homely Place to Shop. Please read before you order: you accept these terms with a tick box at checkout.",
+    meta: TERMS_META,
+    welcome: TERMS_WELCOME,
+    sections: TERMS_SECTIONS,
+    closing: TERMS_CLOSING,
   },
   {
     slug: "privacy-policy",

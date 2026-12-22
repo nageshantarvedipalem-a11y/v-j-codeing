@@ -6,6 +6,8 @@ import { useState } from "react";
 import { useStore } from "@/lib/store";
 import { inr } from "@/lib/format";
 import { BRAND } from "@/lib/site";
+import { asset } from "@/lib/asset";
+import { TERMS_ACCEPT_ENDPOINT, TERMS_URL, TERMS_VERSION } from "@/lib/terms";
 import { Arrow, Bag, Check, Minus, Plus, Whatsapp } from "@/components/Icons";
 
 const SHIPPING_FREE_OVER = 2500;
@@ -15,6 +17,18 @@ export function CartView() {
   const { lines, cartTotal, setQty, remove, clear, ready } = useStore();
   const [note, setNote] = useState("");
   const [placed, setPlaced] = useState(false);
+  // Terms & Conditions: the customer must tick the box (never pre-ticked) and give a name and mobile,
+  // so the store has a record of who accepted which version and when.
+  const [name, setName] = useState(() => savedBuyer().name);
+  const [phone, setPhone] = useState(() => savedBuyer().phone);
+  const [accepted, setAccepted] = useState(false);
+  const [tried, setTried] = useState(false);
+  const [recorded, setRecorded] = useState<"" | "saving" | "ok" | "failed">("");
+
+  const phone10 = phone.replace(/\D/g, "").replace(/^(91|0)(?=\d{10}$)/, "");
+  const phoneOk = /^[6-9]\d{9}$/.test(phone10);
+  const nameOk = name.trim().length >= 2;
+  const canOrder = accepted && phoneOk && nameOk;
 
   const ship = cartTotal === 0 || cartTotal >= SHIPPING_FREE_OVER ? 0 : SHIPPING;
   const total = cartTotal + ship;
@@ -27,8 +41,38 @@ export function CartView() {
             line.qty
           } — ${inr(product.price * line.qty)}`,
       )
-      .join("\n")}\n\nTotal: ${inr(total)}${note ? `\n\nNote: ${note}` : ""}`,
+      .join("\n")}\n\nTotal: ${inr(total)}${note ? `\n\nNote: ${note}` : ""}\n\nName: ${name.trim()}\nMobile: ${phone10}\n✅ I have read and accept the Terms & Conditions (24K Gold Sheet Jewellery, version ${TERMS_VERSION}).`,
   );
+
+  function recordAcceptance() {
+    setRecorded("saving");
+    try {
+      localStorage.setItem("vj-buyer", JSON.stringify({ name: name.trim(), phone: phone10 }));
+    } catch {}
+    // text/plain keeps this a simple request (no preflight); keepalive lets it finish while WhatsApp opens.
+    fetch(TERMS_ACCEPT_ENDPOINT, {
+      method: "POST",
+      keepalive: true,
+      headers: { "Content-Type": "text/plain" },
+      body: JSON.stringify({
+        accepted: true,
+        version: TERMS_VERSION,
+        source: "website",
+        name: name.trim(),
+        phone: phone10,
+        total,
+        pageUrl: window.location.href,
+        items: lines.map(({ product, line }) => ({
+          name: product.name,
+          size: line.size && line.size !== "One size" ? line.size : "",
+          qty: line.qty,
+          price: product.price,
+        })),
+      }),
+    })
+      .then((r) => setRecorded(r.ok ? "ok" : "failed"))
+      .catch(() => setRecorded("failed"));
+  }
 
   if (!ready) {
     return <div className="min-h-[40vh] bg-white" aria-busy="true" />;
@@ -45,6 +89,15 @@ export function CartView() {
           <p className="mx-auto mt-3 max-w-[44ch] text-ink-soft">
             We have your bag. Someone from the store will confirm making charges, shipping and
             payment with you on WhatsApp, usually within a few hours.
+          </p>
+          <p className="mx-auto mt-4 max-w-[44ch] text-[0.88rem] text-ink-soft">
+            {recorded === "ok"
+              ? `✓ Your acceptance of the Terms & Conditions (version ${TERMS_VERSION}) has been recorded.`
+              : recorded === "saving"
+                ? "Recording your acceptance of the Terms & Conditions…"
+                : recorded === "failed"
+                  ? "Your acceptance is included in your WhatsApp message."
+                  : ""}
           </p>
           <Link href="/shop" className="btn btn-primary mt-8">
             Keep browsing
@@ -193,12 +246,72 @@ export function CartView() {
               />
             </label>
 
+            <div className="mt-5 grid gap-3">
+              <label className="block">
+                <span className="eyebrow mb-2 block text-ink-soft">Your name</span>
+                <input
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  autoComplete="name"
+                  className={`w-full rounded-2xl border bg-white p-3.5 text-[0.92rem] outline-none focus:border-peacock-600 ${tried && !nameOk ? "border-kempu-500" : "border-ink/12"}`}
+                />
+              </label>
+              <label className="block">
+                <span className="eyebrow mb-2 block text-ink-soft">WhatsApp mobile number</span>
+                <input
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  inputMode="tel"
+                  autoComplete="tel"
+                  placeholder="10-digit mobile"
+                  className={`w-full rounded-2xl border bg-white p-3.5 text-[0.92rem] outline-none focus:border-peacock-600 ${tried && !phoneOk ? "border-kempu-500" : "border-ink/12"}`}
+                />
+              </label>
+            </div>
+
+            <label
+              className={`mt-4 flex cursor-pointer items-start gap-3 rounded-2xl border p-3.5 text-[0.88rem] leading-relaxed ${
+                tried && !accepted ? "border-kempu-500 bg-kempu-500/5" : "border-ink/12 bg-white"
+              }`}
+            >
+              <input
+                type="checkbox"
+                checked={accepted}
+                onChange={(e) => setAccepted(e.target.checked)}
+                className="mt-1 h-4 w-4 shrink-0 accent-peacock-600"
+              />
+              <span>
+                I have read and accept the{" "}
+                <a href={asset(`${TERMS_URL}/`)} target="_blank" rel="noreferrer" className="font-semibold text-peacock-600 underline underline-offset-2">
+                  Terms &amp; Conditions
+                </a>{" "}
+                for 24K Gold Sheet Jewellery, including the product composition, return and exchange
+                benefits, 12-month waiting period and parcel-opening video.
+              </span>
+            </label>
+            {tried && !canOrder && (
+              <p className="mt-2 text-[0.82rem] font-medium text-kempu-500">
+                {!nameOk ? "Please enter your name. " : ""}
+                {!phoneOk ? "Please enter a valid 10-digit mobile number. " : ""}
+                {!accepted ? "Please tick the box to accept the Terms & Conditions before ordering." : ""}
+              </p>
+            )}
+
             <a
-              href={`https://wa.me/${BRAND.phone.replace(/\D/g, "")}?text=${waText}`}
+              href={canOrder ? `https://wa.me/${BRAND.phone.replace(/\D/g, "")}?text=${waText}` : "#"}
               target="_blank"
               rel="noreferrer noopener"
-              onClick={() => setPlaced(true)}
-              className="btn btn-primary mt-5 w-full justify-center !pl-7"
+              aria-disabled={!canOrder}
+              onClick={(e) => {
+                if (!canOrder) {
+                  e.preventDefault();
+                  setTried(true);
+                  return;
+                }
+                recordAcceptance();
+                setPlaced(true);
+              }}
+              className={`btn btn-primary mt-5 w-full justify-center !pl-7 ${canOrder ? "" : "opacity-50"}`}
             >
               Confirm on WhatsApp
               <span className="btn-chip">
@@ -214,6 +327,17 @@ export function CartView() {
       </div>
     </section>
   );
+}
+
+/** Name and mobile from the last order on this device (the tick box is never remembered). */
+function savedBuyer(): { name: string; phone: string } {
+  if (typeof window === "undefined") return { name: "", phone: "" };
+  try {
+    const saved = JSON.parse(localStorage.getItem("vj-buyer") || "{}");
+    return { name: String(saved.name ?? ""), phone: String(saved.phone ?? "") };
+  } catch {
+    return { name: "", phone: "" };
+  }
 }
 
 function Row({ k, v }: { k: string; v: string }) {

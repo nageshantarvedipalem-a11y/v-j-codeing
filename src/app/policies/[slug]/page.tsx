@@ -30,7 +30,7 @@ export default async function PolicyPage({ params }: { params: Promise<{ slug: s
     <>
       <PageHead
         crumb={[{ label: policy.title, href: `/policies/${policy.slug}` }]}
-        eyebrow="The small print, in plain words"
+        eyebrow={policy.eyebrow ?? "The small print, in plain words"}
         title={policy.title}
         note={policy.intro}
       />
@@ -59,16 +59,37 @@ export default async function PolicyPage({ params }: { params: Promise<{ slug: s
           </nav>
 
           <article className="max-w-[70ch]">
-            {policy.sections.map((s) => (
-              <section key={s.h} className="mb-10">
-                <h2 className="display text-[1.5rem]">{s.h}</h2>
-                {s.p.map((para) => (
-                  <p key={para.slice(0, 24)} className="mt-3 leading-relaxed text-ink-soft">
-                    {para}
-                  </p>
+            {policy.meta && (
+              <dl className="mb-10 grid gap-x-6 gap-y-2 rounded-3xl border border-ink/10 bg-ivory p-6 text-[0.92rem] sm:grid-cols-2">
+                {policy.meta.map((m) => (
+                  <div key={m.k} className="flex justify-between gap-3 sm:block">
+                    <dt className="eyebrow text-ink-soft">{m.k}</dt>
+                    <dd className="font-medium">{m.v}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+            {policy.welcome && (
+              <section className="mb-10">
+                <h2 className="display text-[1.5rem]">Welcome to Viswa Designers</h2>
+                {policy.welcome.map((para) => (
+                  <p key={para.slice(0, 24)} className="mt-3 leading-relaxed text-ink-soft">{para}</p>
                 ))}
               </section>
+            )}
+            {policy.sections.map((s) => (
+              <section key={s.h} id={s.h.match(/^\d+/)?.[0] ? `section-${s.h.match(/^\d+/)?.[0]}` : undefined} className="mb-10 scroll-mt-28">
+                <h2 className="display text-[1.5rem]">{s.h}</h2>
+                <PolicyParagraphs paras={s.p} />
+              </section>
             ))}
+            {policy.closing && (
+              <section className="mb-10 border-t border-ink/10 pt-8">
+                {policy.closing.map((para) => (
+                  <p key={para.slice(0, 24)} className="mt-3 leading-relaxed text-ink-soft">{para}</p>
+                ))}
+              </section>
+            )}
 
             <div className="rounded-3xl bg-ivory p-7">
               <h2 className="display text-[1.4rem]">Still not sure?</h2>
@@ -82,6 +103,35 @@ export default async function PolicyPage({ params }: { params: Promise<{ slug: s
           </article>
         </div>
       </section>
+    </>
+  );
+}
+
+/* "• " lines become a bullet list; "4.1. …" lines become a small heading. */
+function PolicyParagraphs({ paras }: { paras: string[] }) {
+  const blocks: (string | string[])[] = [];
+  for (const para of paras) {
+    if (para.startsWith("• ")) {
+      const last = blocks[blocks.length - 1];
+      if (Array.isArray(last)) last.push(para.slice(2));
+      else blocks.push([para.slice(2)]);
+    } else blocks.push(para);
+  }
+  return (
+    <>
+      {blocks.map((b, i) =>
+        Array.isArray(b) ? (
+          <ul key={i} className="mt-3 grid list-disc gap-1.5 pl-5 leading-relaxed text-ink-soft">
+            {b.map((li) => (
+              <li key={li.slice(0, 24)}>{li}</li>
+            ))}
+          </ul>
+        ) : /^\d+\.\d+\.\s/.test(b) ? (
+          <h3 key={i} className="mt-6 font-semibold text-ink">{b}</h3>
+        ) : (
+          <p key={i} className="mt-3 leading-relaxed text-ink-soft">{b}</p>
+        ),
+      )}
     </>
   );
 }
