@@ -36,7 +36,7 @@ async function fromErp() {
       categories: p.categories ?? [],
       summary: (p.summary ?? "").slice(0, 240),
       permalink: p.permalink ?? "",
-      sizes: p.sizes ?? [],
+      sizes: (p.sizes ?? []).map(String),
     })),
   };
 }
