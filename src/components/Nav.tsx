@@ -62,14 +62,14 @@ export function Nav() {
           </Link>
 
           {/* desktop links */}
-          <ul className="mx-auto hidden items-center gap-1 lg:flex">
+          <ul className="mx-auto hidden items-center gap-1 xl:flex">
             {NAV.map((n) => {
               const isActive = onHome ? active === n.label : n.href === pathname;
               return (
                 <li key={n.label}>
                   <Link
                     href={n.href}
-                    className={`relative block whitespace-nowrap rounded-full px-2.5 py-2.5 text-[0.84rem] font-medium xl:px-4 xl:text-[0.9rem] transition-colors duration-300 ${
+                    className={`relative block whitespace-nowrap rounded-full px-2.5 py-2.5 text-[0.84rem] font-medium min-[1440px]:px-4 min-[1440px]:text-[0.9rem] transition-colors duration-300 ${
                       isActive
                         ? "bg-gold-400 text-peacock-900"
                         : "text-gold-100/80 hover:text-gold-200"
@@ -82,7 +82,7 @@ export function Nav() {
             })}
           </ul>
 
-          <div className="ml-auto flex items-center gap-2 lg:ml-0">
+          <div className="ml-auto flex items-center gap-2 xl:ml-0">
             <IconBtn
               label={`Wishlist, ${wishlist.length} saved`}
               count={wishlist.length}
@@ -110,7 +110,7 @@ export function Nav() {
               onClick={() => setOpenAt(open ? null : pathname)}
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
-              className="grid h-11 w-11 place-items-center rounded-full border border-gold-400/30 text-gold-200 lg:hidden"
+              className="grid h-11 w-11 place-items-center rounded-full border border-gold-400/30 text-gold-200 xl:hidden"
             >
               {open ? <Menu /> : <Menu />}
             </button>
@@ -120,14 +120,14 @@ export function Nav() {
 
       {/* mobile sheet */}
       <div
-        className={`fixed inset-0 z-[49] bg-peacock-950/70 backdrop-blur-sm transition-opacity duration-300 lg:hidden ${
+        className={`fixed inset-0 z-[49] bg-peacock-950/70 backdrop-blur-sm transition-opacity duration-300 xl:hidden ${
           open ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
         onClick={() => setOpenAt(null)}
         aria-hidden
       />
       <div
-        className={`fixed inset-x-3 top-[86px] z-[50] overflow-hidden rounded-3xl bg-peacock-900 p-3 transition-all duration-400 ease-[cubic-bezier(.22,1,.36,1)] lg:hidden ${
+        className={`fixed inset-x-3 top-[86px] z-[50] max-h-[calc(100dvh-98px)] overflow-y-auto overscroll-contain rounded-3xl bg-peacock-900 p-3 transition-all duration-400 ease-[cubic-bezier(.22,1,.36,1)] xl:hidden ${
           open ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-3 opacity-0"
         }`}
       >

@@ -30,6 +30,7 @@ export const NAV = [
   { label: "The Muse", href: "/#the-muse" },
   { label: "Bridal", href: "/#bridal" },
   { label: "The Making", href: "/#the-making" },
+  { label: "Offers", href: "/offers" },
 ];
 
 export const TICKER = [

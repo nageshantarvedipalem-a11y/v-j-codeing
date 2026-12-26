@@ -37,6 +37,7 @@ export function Footer() {
 
         <Col title="Shop">
           <FLink href="/shop">Shop all</FLink>
+          <FLink href="/offers">Offers</FLink>
           {GROUPS.slice(0, 6).map((g) => (
             <FLink key={g.slug} href={`/collection/${g.slug}`}>
               {g.label}
